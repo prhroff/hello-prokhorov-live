@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="canonical" href="https://helloprokhorov.com/work/powermatic/">
+<link rel="stylesheet" href="../../../_shared/demo.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where AI automation creates real business value — Powermatic® Blog</title>
+<meta name="description" content="Practical ways companies use AI to cut manual work, and where it still doesn’t pay off.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preload" href="../../assets/fonts/PPNeueMontreal-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/style.css?v=20">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Where AI automation creates real business value", "description": "Practical ways companies use AI to cut manual work, and where it still doesn’t pay off.", "datePublished": "2026-10-14", "dateModified": "2026-10-14", "image": "https://powermatic.tech/assets/img/blog-2.jpg", "mainEntityOfPage": "https://powermatic.tech/blog/ai-automation-value/", "author": {"@type": "Person", "name": "Elena Marchetti", "jobTitle": "Chief Operating Officer"}, "publisher": {"@type": "Organization", "name": "Powermatic Technologies", "url": "https://powermatic.tech"}, "articleSection": "AI", "wordCount": 695}</script>
+<script>
+  // Motion: preloader and reveal states only with JS on and no reduced motion.
+  // If main.js never takes over, everything is shown after 8 s.
+  (() => {
+    const root = document.documentElement;
+    root.classList.add('js');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    root.classList.add('motion', 'is-loading');
+    setTimeout(() => { if (!window.PM_READY) root.classList.remove('motion', 'is-loading'); }, 8000);
+  })();
+  // Large screens: the 1440 layout scales as a whole (×4/3 at 1920), then grows slower (×1.6 at 3440) while the frame widens.
+  // --vh is the screen height in layout px, so the hero fits the first screen.
+  (() => {
+    const root = document.documentElement;
+    const fit = () => {
+      const w = root.clientWidth;
+      const z = w <= 1440 ? 1 : w <= 1920 ? w / 1440 : 4 / 3 + (w - 1920) * .27 / 1520;
+      root.style.setProperty('--z', z);
+      root.style.setProperty('--vh', `${innerHeight / z}px`);
+    };
+    fit();
+    new ResizeObserver(fit).observe(root);
+    addEventListener('resize', fit);
+  })();
+</script>
+</head>
+<body>
+
+<!-- Badge icon: the dotted cross used on every section tag -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-cross" viewBox="0 0 22 22"><rect x="9" width="4" height="4"/><rect x="9" y="18" width="4" height="4"/><rect y="9" width="4" height="4"/><rect x="18" y="9" width="4" height="4"/><rect x="9" y="9" width="4" height="4"/></symbol>
+  <symbol id="i-row" viewBox="0 0 22 22"><rect y="9" width="4" height="4"/><rect x="18" y="9" width="4" height="4"/><rect x="9" y="9" width="4" height="4"/></symbol>
+  <symbol id="i-steps" viewBox="0 0 22 22"><rect x="9" y="5" width="4" height="4"/><rect y="14" width="4" height="4"/><rect x="18" y="14" width="4" height="4"/><rect x="9" y="14" width="4" height="4"/></symbol>
+</svg>
+
+<div class="readbar" aria-hidden="true"></div>
+
+<!-- ============ HEADER: bar, title on the field, kicker on the label column ============ -->
+<header class="hero hero--role hero--post" id="top">
+  <div class="frame">
+    <div class="grid" aria-hidden="true">
+      <i class="gl-v" style="left:1.389%"></i>
+      <i class="gl-v" style="left:26.042%"></i>
+      <i class="gl-v" style="left:98.542%"></i>
+    </div>
+
+    <div class="bar">
+      <a class="logo hero__logo" href="../../"><img src="../../assets/svg/logo.svg?v=3" width="189" height="32" alt="Powermatic®"></a>
+      <div class="info hero__located up"><span class="lbl">Blog · Located:</span><span class="js-clock">New York, USA · 11:08 AM</span></div>
+      <div class="hero__btns">
+        <button class="btn btn--glass js-menu" aria-expanded="false" aria-controls="menu"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor"><path class="i-burger" d="M2.67 4.5h10.66M2.67 8.5h10.66M2.67 12.5h10.66"/><path class="i-close" d="M4 4l8 8M12 4l-8 8"/></svg><span>Menu</span></button>
+        <a class="btn btn--white" href="../../#contact">Schedule a Call</a>
+      </div>
+    </div>
+
+    <div class="rhead rhead--post split">
+      <div class="rhead__side">
+        <a class="hero__back" href="../">All articles</a>
+        <p class="board__info rhead__info up"><span>AI</span><span>Oct 14, 2026</span><span>4 min read</span></p>
+      </div>
+      <div class="rhead__main">
+        <h1>Where AI automation creates real business value</h1>
+        <p class="rhead__dek">Practical ways companies use AI to cut manual work, and where it still doesn’t pay off.</p>
+        <div class="byline"><img src="../../assets/img/lead-3.jpg" width="900" height="1200" alt=""><span><b>Elena Marchetti</b>Chief Operating Officer</span></div>
+      </div>
+    </div>
+
+    <figure class="acover split"><span></span><div class="acover__img"><img src="../../assets/img/blog-2.jpg" width="2000" height="1250" alt="A glass cube glowing in the dark"></div></figure>
+  </div>
+</header>
+
+<!-- ============ ARTICLE: contents on the label column, text across two columns, progress and share on the last ============ -->
+<main class="frame">
+  <div class="abody">
+    <nav class="toc" aria-label="Contents">
+      <div class="toc__in">
+        <p class="lbl10">(Contents)</p>
+        <ol>
+          <li><a href="#start-with-the-work">Start with the work</a></li>
+          <li><a href="#where-it-pays-off-today">Where it pays off today</a></li>
+          <li><a href="#where-it-doesn-t-yet">Where it doesn’t, yet</a></li>
+          <li><a href="#measure-before-you-build">Measure before you build</a></li>
+          <li><a href="#keep-a-person-where-it-matters">Keep a person where it matters</a></li>
+          <li><a href="#how-we-run-a-pilot">How we run a pilot</a></li>
+        </ol>
+      </div>
+    </nav>
+    <article class="prose">
+<p class="lede">Over the last two years almost every client conversation has included a question about AI. The useful ones start with a task that takes too long. The others start with a model and look for something to do with it. We’ve now run enough pilots to see which kinds of work pay off.</p>
+
+<h2 id="start-with-the-work">Start with the work</h2>
+<p>Before we talk about models, we ask the client’s team to list the tasks that eat their week. For each one we want to know who does it, how often, how long it takes, and what happens when it goes wrong.</p>
+<p>A good candidate for automation repeats many times a week and follows rules a new hire could learn in a few days. Its input is text, documents, or structured data. And a mistake is cheap to catch and fix.</p>
+<p>Tasks that need judgement about people, money, or law rarely meet that last condition. AI can still help there, as an assistant to the person who makes the call.</p>
+
+<h2 id="where-it-pays-off-today">Where it pays off today</h2>
+<p>Across our projects, four kinds of work return the investment most reliably.</p>
+<p><b>Sorting incoming requests.</b> Support tickets, sales inquiries, and partner emails get a category, a priority, and a draft reply before a person opens them. One logistics client cut the time to first response from six hours to forty minutes with the same team.</p>
+<p><b>Reading documents.</b> Invoices, contracts, applications, and delivery notes become structured data. People check the fields the model is unsure about instead of typing everything by hand.</p>
+<p><b>Searching internal knowledge.</b> A search over the company’s own documents, policies, and past tickets that answers in plain language and links to the source. New employees use it the most.</p>
+<p><b>Drafting routine text.</b> Product descriptions, status updates, and first drafts of reports, which a person edits and sends. The gain per draft is smaller than demos suggest, but it adds up over a year.</p>
+
+<h2 id="where-it-doesn-t-yet">Where it doesn’t, yet</h2>
+<p>Some requests come up often and rarely work out. Fully automated decisions on refunds, credit, or hiring carry legal and reputational risk that outweighs the time saved. Chatbots that replace a support team usually turn the savings into angry customers. And projects with no clean data to start from spend most of their budget on cleanup, which is worth doing but should be planned as its own project.</p>
+<p>We say this at the first meeting. It saves everyone a few months.</p>
+
+<h2 id="measure-before-you-build">Measure before you build</h2>
+<p>Every pilot starts with a baseline: how long the task takes today, how many errors it produces, and what it costs per month. Without these numbers nobody can tell whether the automation works, and the decision to keep it comes down to opinion.</p>
+<p>We measure the same things after four weeks of real use. If the numbers don’t move, we stop. About one pilot in four ends that way, and that is a good outcome, because it costs four weeks instead of a year.</p>
+<blockquote>About one pilot in four ends after a month, which costs four weeks instead of a year.</blockquote>
+
+<h2 id="keep-a-person-where-it-matters">Keep a person where it matters</h2>
+<p>For each automated step we decide in advance what the model does alone, what it suggests for a person to approve, and what it never touches. The model’s confidence picks the route: a clear invoice goes straight through, an unclear one goes to a person with the doubtful fields marked.</p>
+<p>Every automated action is logged, so anyone can see what happened and why. In our experience that log is what wins over a cautious finance or legal team.</p>
+
+<h2 id="how-we-run-a-pilot">How we run a pilot</h2>
+<ol>
+<li><b>Week 1.</b> Pick one task, measure the baseline, collect a few hundred real examples.</li>
+<li><b>Week 2.</b> Build the smallest working version inside the tools the team already uses.</li>
+<li><b>Weeks 3–4.</b> The team uses it on real work, and we review the results every Friday.</li>
+<li><b>End of week 4.</b> Compare with the baseline and decide together whether to scale it, change it, or stop.</li>
+</ol>
+<aside class="note"><b>What to bring to the first call</b>One task, a rough count of how often it happens each week, and a few anonymised examples. That is enough for us to tell you whether it’s worth a pilot.</aside>
+    </article>
+    <aside class="aside">
+      <div class="aside__in">
+        <div class="aside__read"><span class="lbl10">(Read)</span><b class="js-read">0%</b><i><i class="js-read-bar"></i></i></div>
+        <div class="aside__share"><span class="lbl10">(Share)</span>
+          <button class="txtlink js-copy" type="button" data-done="Link copied">Copy link</button>
+          <a class="txtlink" href="https://www.linkedin.com/sharing/share-offsite/?url=https://powermatic.tech/blog/ai-automation-value/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="txtlink" href="https://x.com/intent/post?url=https://powermatic.tech/blog/ai-automation-value/&amp;text=Where AI automation creates real business value" target="_blank" rel="noopener">X</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <section class="aauthor split">
+    <p class="ix__lbl lbl10"><span>(Written by)</span></p>
+    <div class="aauthor__body">
+      <img src="../../assets/img/lead-3.jpg" width="900" height="1200" alt="Elena Marchetti, Chief Operating Officer" loading="lazy">
+      <div class="aauthor__txt"><h2 class="aauthor__name">Elena Marchetti</h2><p class="lbl10">Chief Operating Officer</p><p class="aauthor__bio">Runs delivery: teams, plans, and budgets. She set up the weekly review that every client gets.</p><a class="txtlink" href="../../about/#leadership">About the leadership</a></div>
+    </div>
+  </section>
+
+  <section class="anext split">
+    <p class="ix__lbl lbl10"><span>(Read next)</span></p>
+    <div class="anext__body">
+      <div class="posts">
+      <a class="post" href="../../blog/idea-to-product/"><img src="../../assets/img/post-3.jpg" width="336" height="318" alt="" loading="lazy"><div class="post__data"><div class="post__head"><span class="t10 up">(Product)</span><h3>How an idea becomes a product</h3></div><p>What happens between the first sketch and a product people use every day.</p><span class="txtlink">Read full article</span></div></a>
+      <a class="post" href="../../blog/scalable-software/"><img src="../../assets/img/post-4.jpg" width="336" height="380" alt="" loading="lazy"><div class="post__data"><div class="post__head"><span class="t10 up">(Development)</span><h3>Building scalable software that grows with your business</h3></div><p>Why architecture matters when a product has to grow with the business.</p><span class="txtlink">Read full article</span></div></a>
+      <a class="post" href="../../blog/technology-strategy/"><img src="../../assets/img/post-1.jpg" width="336" height="318" alt="" loading="lazy"><div class="post__data"><div class="post__head"><span class="t10 up">(Technology)</span><h3>How modern businesses can choose the right technology strategy</h3></div><p>Better technology decisions start with the business goal, then the tools that can grow with it.</p><span class="txtlink">Read full article</span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta split" id="contact">
+    <p class="ix__lbl lbl10"><span>(Have a product in mind?)</span></p>
+    <div class="cta__body">
+      <a class="cta__link" href="../../#contact">Schedule a call<svg class="board__arr" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 25L25 3M8 3h17v17"/></svg></a>
+      <p>Or write to <a class="u" href="mailto:hello@powermatic.tech">hello@powermatic.tech</a>. We reply within one business day.</p>
+    </div>
+  </section>
+  <div class="careers-end"></div>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer__top">
+    <div class="frame">
+      <div class="footer__brand">
+        <a class="logo" href="../../"><img src="../../assets/svg/logo.svg?v=3" width="189" height="32" alt="Powermatic®"></a>
+        <p>Strategy, design, and engineering<br>for growing businesses.</p>
+      </div>
+      <div class="footer__info up">
+        <div class="info"><span class="lbl">Located:</span><span class="js-clock">New York, USA · 11:08 AM</span></div>
+        <div class="info"><span class="lbl">Business Hours:</span><span>Mon – Fri<br>9:00 AM – 6:00 PM ET</span></div>
+        <div class="info"><span class="lbl">Contact:</span><a href="tel:+15551234567">+1 (555) 123-4567</a><a class="u" href="mailto:hello@powermatic.tech">hello@powermatic.tech</a></div>
+      </div>
+      <nav class="footer__nav up">
+        <div><span class="lbl">Company</span><a href="../../about/">About Us</a><a href="../../about/#leadership">Leadership</a><a href="../../careers/">Careers</a><a href="../../about/#partners">Partners</a><a href="../../work/">Case Studies</a><a href="../../#contact">Contact</a></div>
+        <div><span class="lbl">Services</span><a href="../../#pricing">Product Strategy</a><a href="../../#pricing">UX/UI Design</a><a href="../../#pricing">Software Development</a><a href="../../#pricing">AI &amp; Automation</a><a href="../../#pricing">Cloud Infrastructure</a></div>
+        <div><span class="lbl">Resources</span><a href="../" aria-current="page">Blog</a><a href="../../#faq">FAQ</a></div>
+        <div><span class="lbl">Socials</span><span class="socials"><a href="#top" aria-label="X"><img src="../../assets/svg/s-1.svg" alt=""></a><a href="#top" aria-label="Instagram"><img src="../../assets/svg/s-2.svg" alt=""></a><a href="#top" aria-label="LinkedIn"><img src="../../assets/svg/s-3.svg" alt=""></a><a href="#top" aria-label="Dribbble"><img src="../../assets/svg/s-4.svg" alt=""></a></span></div>
+      </nav>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <canvas class="footer__field" aria-hidden="true"></canvas>
+    <div class="frame">
+      <svg class="flogo" viewBox="0 0 189 32" role="img" aria-label="Powermatic®"><defs><clipPath id="flogo-clip"><rect class="flogo__clip" x="34" y="-2" width="160" height="36"/></clipPath></defs><g class="flogo__mark"><g class="pc" style="--dx: -.866; --dy: -.5"><path d="M13.856 0L0 8V13.333L4.619 16V10.667L13.856 5.333Z"/></g><g class="pc" style="--dx: -.866; --dy: .5"><path d="M13.856 10.667L0 18.667V24L9.238 29.333L13.856 26.667V21.333L9.238 24L4.619 21.333L13.856 16Z"/></g><g class="pc" style="--dx: .866; --dy: -.5"><path d="M13.856 21.333L27.713 13.333V8L18.475 2.667L13.856 5.333V10.667L18.475 8L23.094 10.667L13.856 16Z"/></g><g class="pc" style="--dx: .866; --dy: .5"><path d="M13.856 32L27.713 24V18.667L23.094 16V21.333L13.856 26.667Z"/></g></g><g class="flogo__word" clip-path="url(#flogo-clip)"><path transform="translate(-7.33 0)" d="M66.9521 11.4434C71.3488 11.4434 74.0155 14.5915 74.0156 19.1016C74.0156 23.6117 71.3489 26.7607 66.9521 26.7607C62.5272 26.7606 59.8613 23.6117 59.8613 19.1016C59.8614 14.5916 62.5273 11.4435 66.9521 11.4434ZM102.077 11.4434C106.303 11.4434 108.771 14.3362 108.771 18.5625C108.771 18.9878 108.771 19.4702 108.743 19.6973H97.4248C97.4815 22.2218 98.9001 24.8037 102.105 24.8037C104.942 24.8037 106.02 22.903 106.275 21.8818H108.573C107.836 24.5766 105.793 26.7607 102.077 26.7607C97.5102 26.7607 95.042 23.47 95.042 19.0732C95.0421 14.4497 97.794 11.4434 102.077 11.4434ZM147.795 11.4434C150.489 11.4435 152.929 12.5778 152.929 16.123V23.0732C152.929 24.2076 153.099 24.7752 153.666 24.7754C153.751 24.7754 153.837 24.7754 154.007 24.7471V26.335C153.638 26.4201 153.298 26.4766 152.9 26.4766C151.652 26.4766 150.886 25.9948 150.744 24.208H150.688C149.751 25.7679 148.106 26.7324 145.695 26.7324C142.774 26.7324 140.93 25.0586 140.93 22.6191C140.93 19.3005 143.369 18.3927 147.113 17.7119C149.581 17.2581 150.716 16.974 150.716 15.5557C150.716 14.4212 150.091 13.4287 147.709 13.4287C144.958 13.4288 144.163 14.2516 144.021 16.3506H141.639C141.781 13.5707 143.54 11.4434 147.795 11.4434ZM174.768 11.4717C178.341 11.4719 180.781 13.8543 181.121 17.0879H178.738C178.625 15.4995 177.661 13.4572 174.768 13.457C171.335 13.457 170.144 16.3785 170.144 19.1016C170.144 21.8247 171.335 24.7471 174.768 24.7471C177.689 24.7469 178.625 22.7322 178.738 21.002H181.121C180.923 24.2923 178.341 26.7322 174.768 26.7324C170.541 26.7324 167.761 23.6401 167.761 19.1016C167.761 14.5632 170.541 11.4717 174.768 11.4717ZM158.794 11.8682H161.631V13.8545H158.794V22.5625C158.794 24.0942 159.163 24.4912 160.439 24.4912C160.921 24.4912 161.149 24.463 161.631 24.4062V26.335C160.978 26.4484 160.638 26.4766 160.127 26.4766C158 26.4765 156.524 25.7394 156.524 22.4492V13.8545H154.397V11.8682H156.524V7.0459H158.794V11.8682ZM53.084 6.05371C56.7999 6.05373 59.665 7.69925 59.665 11.9541C59.6648 16.2086 56.7997 17.8535 53.084 17.8535H47.5811V26.335H45.0283V6.05371H53.084ZM80.083 23.7822H80.1396L83.3164 11.8682H85.7842L88.9609 23.7822H89.0186L92.3652 11.8682H94.833L90.21 26.335H87.7412L84.5361 14.5918H84.4795L81.2744 26.335H78.8066L74.2109 11.8682H76.7637L80.083 23.7822ZM117.024 11.4717C117.563 11.4717 117.96 11.4999 118.357 11.5566V13.8262C118.017 13.7695 117.762 13.7403 117.422 13.7402C114.756 13.7402 112.968 15.8395 112.968 18.6191V26.335H110.698V11.8682H112.968V14.7334H113.024C113.79 12.8329 114.954 11.4717 117.024 11.4717ZM134.808 11.4717C137.729 11.4718 139.147 13.2023 139.147 16.2373V26.335H136.878V16.8047C136.878 14.9326 136.509 13.4572 134.24 13.457C131.971 13.457 130.553 15.0737 130.553 17.3145V26.335H128.283V16.8047C128.283 14.9327 127.914 13.4572 125.646 13.457C123.376 13.457 121.957 15.0737 121.957 17.3145V26.335H119.688V11.8682H121.957V13.5986H122.015C122.78 12.5776 124.028 11.4718 126.212 11.4717C128.283 11.4717 129.475 12.3509 130.07 13.9678H130.127C131.12 12.6062 132.623 11.4717 134.808 11.4717ZM165.823 26.335H163.555V11.8682H165.823V26.335ZM66.9521 13.4287C63.6903 13.4288 62.2433 16.0099 62.2432 19.1016C62.2432 22.1934 63.6902 24.7753 66.9521 24.7754C70.1859 24.7754 71.6328 22.1934 71.6328 19.1016C71.6327 16.0098 70.1858 13.4287 66.9521 13.4287ZM150.716 18.4492C150.29 18.903 148.872 19.272 147.312 19.584C144.504 20.1513 143.312 20.8323 143.312 22.5059C143.313 23.9241 144.051 24.7471 145.923 24.7471C148.646 24.7469 150.716 23.5268 150.716 20.7471V18.4492ZM189.414 5.59961C193.186 5.59984 196.165 8.52135 196.165 12.4639C196.165 16.4066 193.187 19.3289 189.414 19.3291C185.641 19.3291 182.662 16.4067 182.662 12.4639C182.662 8.52119 185.642 5.59961 189.414 5.59961ZM189.414 6.70605C186.322 6.70605 183.911 9.14525 183.911 12.4639C183.911 15.7827 186.322 18.2227 189.414 18.2227C192.506 18.2224 194.917 15.7825 194.917 12.4639C194.917 9.1454 192.506 6.70629 189.414 6.70605ZM101.964 13.4004C99.4677 13.4004 97.5666 15.1874 97.4248 17.7119H106.36C106.36 15.3293 104.658 13.4005 101.964 13.4004ZM189.641 8.66309C191.456 8.66311 192.363 9.48602 192.363 10.9043C192.363 11.982 191.711 12.5777 190.747 12.8047V12.8613C192.676 13.1736 192.08 16.0095 192.534 16.1514V16.2373H190.719C190.35 15.8969 190.945 13.542 189.13 13.542H188.393V16.2373H186.605V8.66309H189.641ZM47.5811 15.584H53.2539C55.7783 15.584 56.9979 14.4216 56.998 11.9541C56.998 9.48627 55.7785 8.32324 53.2539 8.32324H47.5811V15.584ZM188.393 12.0957H189.187C189.952 12.0957 190.69 11.9536 190.69 11.0459C190.69 10.195 189.952 10.0811 189.187 10.0811H188.393V12.0957ZM166.051 9.06055H163.327V6.33691H166.051V9.06055Z"/></g><line class="flogo__scan" x1="34" y1="4" x2="34" y2="28"/></svg>
+      <div class="footer__legal"><span>© 2026 Powermatic Technologies. All rights reserved.</span><span class="footer__links"><a href="#top">Privacy Policy</a><a href="#top">Terms of Service</a><a href="#top">Cookie Policy</a></span></div>
+    </div>
+  </div>
+</footer>
+
+<!-- menu: Figma frame "PowermaticTechnologies/Menu" (616:370); the links turn on a looping drum (js/main.js) -->
+<nav class="menu" id="menu" aria-label="Menu" hidden>
+  <div class="menu__side">
+    <a class="logo" href="../../"><img src="../../assets/svg/logo.svg?v=3" width="189" height="32" alt="Powermatic®"></a>
+    <i class="menu__sp menu__sp--fix" style="flex-basis:65px"></i>
+    <div class="menu__info up">
+      <div class="menu__col">
+        <div class="info"><span class="lbl">Located:</span><span class="js-clock">New York, USA · 11:08 AM</span></div>
+        <div class="info menu__hours"><span class="lbl">Business Hours:</span><span>Mon – Fri<br>9:00 AM – 6:00 PM ET</span></div>
+        <div class="info"><span class="lbl">Contact:</span><a href="tel:+15551234567">+1 (555) 123-4567</a><a class="u" href="mailto:hello@powermatic.tech">hello@powermatic.tech</a></div>
+      </div>
+      <div class="info menu__soc"><span class="lbl">Socials</span><span class="socials"><a href="#top" aria-label="X"><img src="../../assets/svg/s-1.svg" alt=""></a><a href="#top" aria-label="Instagram"><img src="../../assets/svg/s-2.svg" alt=""></a><a href="#top" aria-label="LinkedIn"><img src="../../assets/svg/s-3.svg" alt=""></a><a href="#top" aria-label="Dribbble"><img src="../../assets/svg/s-4.svg" alt=""></a></span></div>
+    </div>
+    <i class="menu__sp" style="flex-grow:70"></i>
+    <figure class="menu__card">
+      <a class="menu__img" href="../../#about"><img src="../../assets/img/menu-method.jpg" width="448" height="250" alt="Powermatic® Method"></a>
+      <figcaption class="menu__meta up">
+        <div class="info"><span class="lbl">Education</span><span>Powermatic Method</span></div>
+        <div class="info"><span class="lbl">Services</span><span>Software Development</span><span>Automation</span><span>Data Integration</span></div>
+        <div class="info"><span class="lbl">Year</span><span>July 2026</span></div>
+      </figcaption>
+    </figure>
+    <i class="menu__sp menu__sp--fix" style="flex-basis:67px"></i>
+    <p class="menu__lead">At Powermatic Technologies®, we help transform ideas into scalable digital products through strategy, design, and engineering.</p>
+    <i class="menu__sp" style="flex-grow:122"></i>
+    <div class="menu__legal"><span>© 2026 Powermatic Technologies. All rights reserved.</span><span class="menu__links"><a href="#top">Privacy Policy</a><a href="#top">Terms of Service</a><a href="#top">Cookie Policy</a></span></div>
+  </div>
+  <div class="menu__drum">
+    <ul class="menu__list">
+      <li><a href="../../">Home</a></li><li><a href="../../#pricing">Services</a></li><li><a href="../../about/">About Us</a></li><li><a href="../../about/#leadership">Leadership</a></li><li><a href="../../careers/">Careers</a></li><li><a href="../../about/#partners">Partners</a></li><li><a href="../../work/">Case Studies</a></li><li><a href="../" aria-current="page">Blog</a></li><li><a href="../../#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="../../js/main.js?v=21" defer></script>
+<pk-demo case="https://helloprokhorov.com/work/powermatic/"></pk-demo>
+<script src="../../../_shared/demo.js" type="module"></script>
+</body>
+</html>

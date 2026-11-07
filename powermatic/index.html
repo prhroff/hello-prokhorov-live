@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="canonical" href="https://helloprokhorov.com/work/powermatic/">
+<link rel="stylesheet" href="../_shared/demo.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Powermatic® — Trusted Technology Partner for Growing Businesses</title>
+<meta name="description" content="Powermatic Technologies helps growing businesses plan, design, and build digital products, from custom software and SaaS platforms to AI tools.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preload" href="assets/fonts/PPNeueMontreal-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20">
+<script>
+  // Motion: preloader and reveal states only with JS on and no reduced motion.
+  // If main.js never takes over, everything is shown after 8 s.
+  (() => {
+    const root = document.documentElement;
+    root.classList.add('js');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    root.classList.add('motion', 'is-loading');
+    setTimeout(() => { if (!window.PM_READY) root.classList.remove('motion', 'is-loading'); }, 8000);
+  })();
+  // Large screens: the 1440 layout scales as a whole (×4/3 at 1920), then grows slower (×1.6 at 3440) while the frame widens.
+  // --vh is the screen height in layout px, so the hero fits the first screen.
+  (() => {
+    const root = document.documentElement;
+    const fit = () => {
+      const w = root.clientWidth;
+      const z = w <= 1440 ? 1 : w <= 1920 ? w / 1440 : 4 / 3 + (w - 1920) * .27 / 1520;
+      root.style.setProperty('--z', z);
+      root.style.setProperty('--vh', `${innerHeight / z}px`);
+    };
+    fit();
+    new ResizeObserver(fit).observe(root);
+    addEventListener('resize', fit);
+  })();
+</script>
+</head>
+<body>
+
+<!-- Preloader: the mark builds itself piece by piece on iso guides, fills white and steps aside for the wordmark, then the panel wipes up into the hero -->
+<div class="pre" aria-hidden="true">
+  <svg class="pre__stage"><defs><clipPath id="pre-clip" clipPathUnits="userSpaceOnUse"><rect x="30" y="-2" width="160" height="36"/></clipPath></defs><g class="pre__guides"></g><g class="pre__lock"><g class="pre__mark"></g><g clip-path="url(#pre-clip)"><path class="pre__word" d="M66.9521 11.4434C71.3488 11.4434 74.0155 14.5915 74.0156 19.1016C74.0156 23.6117 71.3489 26.7607 66.9521 26.7607C62.5272 26.7606 59.8613 23.6117 59.8613 19.1016C59.8614 14.5916 62.5273 11.4435 66.9521 11.4434ZM102.077 11.4434C106.303 11.4434 108.771 14.3362 108.771 18.5625C108.771 18.9878 108.771 19.4702 108.743 19.6973H97.4248C97.4815 22.2218 98.9001 24.8037 102.105 24.8037C104.942 24.8037 106.02 22.903 106.275 21.8818H108.573C107.836 24.5766 105.793 26.7607 102.077 26.7607C97.5102 26.7607 95.042 23.47 95.042 19.0732C95.0421 14.4497 97.794 11.4434 102.077 11.4434ZM147.795 11.4434C150.489 11.4435 152.929 12.5778 152.929 16.123V23.0732C152.929 24.2076 153.099 24.7752 153.666 24.7754C153.751 24.7754 153.837 24.7754 154.007 24.7471V26.335C153.638 26.4201 153.298 26.4766 152.9 26.4766C151.652 26.4766 150.886 25.9948 150.744 24.208H150.688C149.751 25.7679 148.106 26.7324 145.695 26.7324C142.774 26.7324 140.93 25.0586 140.93 22.6191C140.93 19.3005 143.369 18.3927 147.113 17.7119C149.581 17.2581 150.716 16.974 150.716 15.5557C150.716 14.4212 150.091 13.4287 147.709 13.4287C144.958 13.4288 144.163 14.2516 144.021 16.3506H141.639C141.781 13.5707 143.54 11.4434 147.795 11.4434ZM174.768 11.4717C178.341 11.4719 180.781 13.8543 181.121 17.0879H178.738C178.625 15.4995 177.661 13.4572 174.768 13.457C171.335 13.457 170.144 16.3785 170.144 19.1016C170.144 21.8247 171.335 24.7471 174.768 24.7471C177.689 24.7469 178.625 22.7322 178.738 21.002H181.121C180.923 24.2923 178.341 26.7322 174.768 26.7324C170.541 26.7324 167.761 23.6401 167.761 19.1016C167.761 14.5632 170.541 11.4717 174.768 11.4717ZM158.794 11.8682H161.631V13.8545H158.794V22.5625C158.794 24.0942 159.163 24.4912 160.439 24.4912C160.921 24.4912 161.149 24.463 161.631 24.4062V26.335C160.978 26.4484 160.638 26.4766 160.127 26.4766C158 26.4765 156.524 25.7394 156.524 22.4492V13.8545H154.397V11.8682H156.524V7.0459H158.794V11.8682ZM53.084 6.05371C56.7999 6.05373 59.665 7.69925 59.665 11.9541C59.6648 16.2086 56.7997 17.8535 53.084 17.8535H47.5811V26.335H45.0283V6.05371H53.084ZM80.083 23.7822H80.1396L83.3164 11.8682H85.7842L88.9609 23.7822H89.0186L92.3652 11.8682H94.833L90.21 26.335H87.7412L84.5361 14.5918H84.4795L81.2744 26.335H78.8066L74.2109 11.8682H76.7637L80.083 23.7822ZM117.024 11.4717C117.563 11.4717 117.96 11.4999 118.357 11.5566V13.8262C118.017 13.7695 117.762 13.7403 117.422 13.7402C114.756 13.7402 112.968 15.8395 112.968 18.6191V26.335H110.698V11.8682H112.968V14.7334H113.024C113.79 12.8329 114.954 11.4717 117.024 11.4717ZM134.808 11.4717C137.729 11.4718 139.147 13.2023 139.147 16.2373V26.335H136.878V16.8047C136.878 14.9326 136.509 13.4572 134.24 13.457C131.971 13.457 130.553 15.0737 130.553 17.3145V26.335H128.283V16.8047C128.283 14.9327 127.914 13.4572 125.646 13.457C123.376 13.457 121.957 15.0737 121.957 17.3145V26.335H119.688V11.8682H121.957V13.5986H122.015C122.78 12.5776 124.028 11.4718 126.212 11.4717C128.283 11.4717 129.475 12.3509 130.07 13.9678H130.127C131.12 12.6062 132.623 11.4717 134.808 11.4717ZM165.823 26.335H163.555V11.8682H165.823V26.335ZM66.9521 13.4287C63.6903 13.4288 62.2433 16.0099 62.2432 19.1016C62.2432 22.1934 63.6902 24.7753 66.9521 24.7754C70.1859 24.7754 71.6328 22.1934 71.6328 19.1016C71.6327 16.0098 70.1858 13.4287 66.9521 13.4287ZM150.716 18.4492C150.29 18.903 148.872 19.272 147.312 19.584C144.504 20.1513 143.312 20.8323 143.312 22.5059C143.313 23.9241 144.051 24.7471 145.923 24.7471C148.646 24.7469 150.716 23.5268 150.716 20.7471V18.4492ZM189.414 5.59961C193.186 5.59984 196.165 8.52135 196.165 12.4639C196.165 16.4066 193.187 19.3289 189.414 19.3291C185.641 19.3291 182.662 16.4067 182.662 12.4639C182.662 8.52119 185.642 5.59961 189.414 5.59961ZM189.414 6.70605C186.322 6.70605 183.911 9.14525 183.911 12.4639C183.911 15.7827 186.322 18.2227 189.414 18.2227C192.506 18.2224 194.917 15.7825 194.917 12.4639C194.917 9.1454 192.506 6.70629 189.414 6.70605ZM101.964 13.4004C99.4677 13.4004 97.5666 15.1874 97.4248 17.7119H106.36C106.36 15.3293 104.658 13.4005 101.964 13.4004ZM189.641 8.66309C191.456 8.66311 192.363 9.48602 192.363 10.9043C192.363 11.982 191.711 12.5777 190.747 12.8047V12.8613C192.676 13.1736 192.08 16.0095 192.534 16.1514V16.2373H190.719C190.35 15.8969 190.945 13.542 189.13 13.542H188.393V16.2373H186.605V8.66309H189.641ZM47.5811 15.584H53.2539C55.7783 15.584 56.9979 14.4216 56.998 11.9541C56.998 9.48627 55.7785 8.32324 53.2539 8.32324H47.5811V15.584ZM188.393 12.0957H189.187C189.952 12.0957 190.69 11.9536 190.69 11.0459C190.69 10.195 189.952 10.0811 189.187 10.0811H188.393V12.0957ZM166.051 9.06055H163.327V6.33691H166.051V9.06055Z"/></g></g></svg>
+  <div class="pre__row"><span class="lbl up">Powermatic Technologies®</span><span class="pre__num">000</span></div>
+  <i class="pre__bar"></i>
+</div>
+
+<!-- Badge icon: the dotted cross used on every section tag -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-cross" viewBox="0 0 22 22"><rect x="9" width="4" height="4"/><rect x="9" y="18" width="4" height="4"/><rect y="9" width="4" height="4"/><rect x="18" y="9" width="4" height="4"/><rect x="9" y="9" width="4" height="4"/></symbol>
+  <symbol id="i-row" viewBox="0 0 22 22"><rect y="9" width="4" height="4"/><rect x="18" y="9" width="4" height="4"/><rect x="9" y="9" width="4" height="4"/></symbol>
+  <symbol id="i-steps" viewBox="0 0 22 22"><rect x="9" y="5" width="4" height="4"/><rect y="14" width="4" height="4"/><rect x="18" y="14" width="4" height="4"/><rect x="9" y="14" width="4" height="4"/></symbol>
+</svg>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="frame">
+    <div class="grid" aria-hidden="true">
+      <i class="gl-v" style="left:1.389%"></i>
+      <i class="gl-v" style="left:26.042%"></i>
+      <i class="gl-v" style="left:50.694%"></i>
+      <i class="gl-v" style="left:75.347%"></i>
+      <i class="gl-v" style="left:98.542%"></i>
+      <i class="gl-h" style="top:80px"></i>
+      <i class="gl-h" style="bottom:102px"></i>
+      <i class="gl-x gl-x--hi" style="left:1.389%;top:73px"></i>
+      <i class="gl-x gl-x--hi" style="left:26.042%;top:73px"></i>
+      <i class="gl-x gl-x--hi" style="left:50.694%;top:73px"></i>
+      <i class="gl-x gl-x--hi" style="left:75.347%;top:73px"></i>
+      <i class="gl-x gl-x--hi" style="left:98.542%;top:73px"></i>
+      <i class="gl-x gl-x--mid" style="left:1.389%;top:220px"></i>
+      <i class="gl-x gl-x--mid" style="left:50.694%;top:220px"></i>
+      <i class="gl-x gl-x--mid" style="left:75.347%;top:220px"></i>
+      <i class="gl-x gl-x--mid" style="left:98.542%;top:220px"></i>
+      <i class="gl-x gl-x--mid" style="left:26.042%;top:221px"></i>
+      <i class="gl-x" style="left:1.389%;bottom:490px"></i>
+      <i class="gl-x" style="left:50.694%;bottom:490px"></i>
+      <i class="gl-x" style="left:75.347%;bottom:490px"></i>
+      <i class="gl-x" style="left:98.542%;bottom:490px"></i>
+      <i class="gl-x" style="left:26.042%;bottom:489px"></i>
+      <i class="gl-x" style="left:50.694%;bottom:193px"></i>
+      <i class="gl-x" style="left:75.347%;bottom:193px"></i>
+      <i class="gl-x" style="left:98.542%;bottom:193px"></i>
+      </div>
+
+    <a class="logo hero__logo" href="#top"><img src="assets/svg/logo.svg?v=3" width="189" height="32" alt="Powermatic®"></a>
+    <div class="info hero__located up"><span class="lbl">Located:</span><span class="js-clock">New York, USA · 11:08 AM</span></div>
+    <div class="hero__btns">
+      <button class="btn btn--glass js-menu" aria-expanded="false" aria-controls="menu"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor"><path class="i-burger" d="M2.67 4.5h10.66M2.67 8.5h10.66M2.67 12.5h10.66"/><path class="i-close" d="M4 4l8 8M12 4l-8 8"/></svg><span>Menu</span></button>
+      <a class="btn btn--white" href="#contact">Start Your Project</a>
+    </div>
+
+    <div class="clients">
+      <div class="avatars"><img src="assets/img/avatar-1.png" alt=""><img src="assets/img/avatar-2.png" alt=""><img src="assets/img/avatar-3.png" alt=""></div>
+      <i class="clients__rule"></i>
+      <div class="clients__num"><b>60+</b><span class="up">clients</span></div>
+    </div>
+    <div class="info hero__contact up"><span class="lbl">Contact:</span><a href="tel:+15551234567">+1 (555) 123-4567</a><a class="u" href="mailto:hello@powermatic.tech">hello@powermatic.tech</a></div>
+    <div class="info hero__services up"><span class="lbl">Services:</span><span>Product Strategy</span><span>UX/UI Design</span><span>Software Development</span><span>AI &amp; Automation</span><span>Dedicated Teams</span></div>
+
+    <div class="hero__main">
+      <div class="hero__copy">
+        <p class="rating"><span class="rating__score"><img src="assets/svg/star.svg" width="16" height="15" alt="">4.9/5</span><span class="up">Trusted by 60+ companies</span></p>
+        <div class="hero__text">
+          <h1>Trusted Technology Partner <br>for Growing Businesses</h1>
+          <p class="hero__sub">Powermatic Technologies helps growing businesses plan, design, and build digital products, from custom software and SaaS platforms to AI tools.</p>
+        </div>
+      </div>
+      <div class="btns">
+        <a class="btn btn--glass" href="#work">Case Studies</a>
+        <a class="btn btn--white" href="#contact">Start Your Project</a>
+      </div>
+    </div>
+
+    <a class="latest" href="work/northbridge-capital/">
+      <span class="latest__img"><img src="assets/img/latest-wave.jpg" width="80" height="80" alt=""></span>
+      <span class="latest__arr" aria-hidden="true"></span>
+      <span class="latest__txt up"><span class="dim6">Latest project</span><span class="latest__name"><b>Northbridge Capital</b><span class="dim6">July 2026</span></span></span>
+    </a>
+
+    <ul class="hero__stats up">
+      <li><span class="lbl">Engagement:</span>Project · Team · Partner</li>
+      <li><span class="lbl">Starting At:</span>$8,000 / project</li>
+      <li><span class="lbl">Process:</span>Discovery first</li>
+      <li><span class="lbl">After Launch:</span>Ongoing support</li>
+    </ul>
+  </div>
+</header>
+
+<!-- ============ TRUST ============ -->
+<section class="trust">
+  <div class="frame">
+    <p class="trust__title">We work with startups and growing companies<br><span>on products built to scale.</span></p>
+    <ul class="partners">
+      <li><img src="assets/svg/p-blockwallet.svg" width="140" height="20" alt="Block Wallet"></li>
+      <li><img src="assets/svg/p-appbot.svg" width="75" height="20" alt="Appbot"></li>
+      <li><img src="assets/svg/p-brex.svg" width="78" height="20" alt="Brex"></li>
+      <li><img src="assets/svg/p-betterstack.svg" width="127" height="20" alt="Better Stack"></li>
+      <li><img src="assets/svg/p-instacart.svg" width="125" height="20" alt="Instacart"></li>
+      <li><img src="assets/svg/p-maze.svg" width="109" height="20" alt="Maze"></li>
+      <li><img src="assets/svg/p-mapbox.svg" width="100" height="24" alt="Mapbox"></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about" id="about">
+  <div class="frame">
+    <div class="grid" aria-hidden="true">
+      <i class="gl-v" style="left:1.389%"></i>
+      <i class="gl-v" style="left:26.042%"></i>
+      <i class="gl-v" style="left:50.694%"></i>
+      <i class="gl-v" style="left:75.347%"></i>
+      <i class="gl-v" style="left:98.542%"></i>
+      <i class="gl-h" style="top:121px"></i>
+      <i class="gl-h" style="top:1518px"></i>
+      <i class="gl-x" style="left:1.389%;top:84px"></i>
+      <i class="gl-x" style="left:26.042%;top:84px"></i>
+      <i class="gl-x" style="left:50.694%;top:84px"></i>
+      <i class="gl-x" style="left:75.347%;top:84px"></i>
+      <i class="gl-x" style="left:98.542%;top:84px"></i>
+      <i class="gl-x" style="left:1.389%;top:250px"></i>
+      <i class="gl-x" style="left:75.347%;top:250px"></i>
+      <i class="gl-x" style="left:98.542%;top:250px"></i>
+      <i class="gl-x" style="left:1.389%;top:600px"></i>
+      <i class="gl-x" style="left:50.694%;top:600px"></i>
+      <i class="gl-x" style="left:98.542%;top:600px"></i>
+      <i class="gl-x" style="left:26.042%;top:601px"></i>
+      <i class="gl-x" style="left:1.389%;top:1019px"></i>
+      <i class="gl-x" style="left:50.694%;top:1019px"></i>
+      <i class="gl-x" style="left:75.347%;top:1019px"></i>
+      <i class="gl-x" style="left:98.472%;top:1019px"></i>
+      <i class="gl-x" style="left:98.542%;top:1019px"></i>
+      <i class="gl-x" style="left:1.389%;top:1368px"></i>
+      <i class="gl-x" style="left:25.972%;top:1368px"></i>
+      <i class="gl-x" style="left:50.694%;top:1368px"></i>
+      <i class="gl-x" style="left:98.472%;top:1368px"></i>
+      </div>
+    <pre class="ascii ascii--about" aria-hidden="true"></pre>
+
+    <p class="tag tag--glass"><svg><use href="#i-cross"/></svg>From idea to scalable product</p>
+
+    <div class="about__top">
+      <p class="about__text"><span class="about__lead">At <em>Powermatic Technologies®</em>,</span><br>we help teams turn ideas into scalable digital products through strategy, design, and engineering.<br><span class="c60">Our team works closely with startups and growing companies to build software that stays useful as the business grows.</span></p>
+
+      <article class="method">
+        <img src="assets/img/method.jpg" width="307" height="370" alt="Powermatic® approach">
+        <div class="method__body">
+          <div class="method__head"><span class="t10 up c60">(Our Approach)</span><h3>Strategy before code</h3></div>
+          <p class="method__txt">Every project starts with discovery, so design and engineering rest on what the business and its users need.</p>
+          <a class="txtlink" href="#work">See our work</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="facts-pin"><ul class="facts">
+      <li class="is-first"><i class="facts__bar"></i><span class="dotlbl t10 up"><i></i>Projects Delivered:</span><div class="facts__data"><b data-count="150">150+</b><p class="c60">Digital products for startups<br>and growing businesses.</p></div></li>
+      <li><i class="facts__bar"></i><span class="dotlbl t10 up"><i></i>Technology Experts:</span><b data-count="40">40+</b><p style="max-width:230px">Engineers, designers, and product specialists working as one team.</p></li>
+      <li><i class="facts__bar"></i><span class="dotlbl t10 up"><i></i>Countries Served:</span><b data-count="18">18</b><p>Clients in 18 countries,<br>most of them on long-term contracts.</p></li>
+      <li><i class="facts__bar"></i><span class="dotlbl t10 up"><i></i>Client Retention:</span><b data-count="95">95%</b><p>Clients who stay on after launch for further development and support.</p></li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- ============ CASES ============ -->
+<section class="cases" id="work">
+  <div class="frame">
+    <div class="head">
+      <p class="tag tag--ink"><svg><use href="#i-cross"/></svg>See what we've built</p>
+      <div class="head__row">
+        <h2>We start with strategy,<br><span class="c60">then design and build.</span></h2>
+        <p class="head__sub">Every project combines product strategy, design, and engineering in one process, run by one team.</p>
+      </div>
+    </div>
+
+    <div class="cases__grid">
+      <a class="case" href="work/northbridge-capital/"><img src="assets/img/case-1-wave.jpg" width="662" height="662" alt="" loading="lazy">
+        <div class="case__meta up"><div><span class="lbl">FinTech</span><span>Northbridge Capital</span></div><div><span class="lbl">Services</span><span>Product Strategy</span><span>UX/UI Design</span><span>Development</span></div><div><span class="lbl">Date</span><span>July 2026</span></div></div></a>
+      <a class="case" href="work/halden-systems/"><img src="assets/img/case-2.jpg" width="662" height="662" alt="" loading="lazy">
+        <div class="case__meta up"><div><span class="lbl">Security</span><span>Halden Systems</span></div><div><span class="lbl">Services</span><span>Product Discovery</span><span>UX/UI Design</span><span>Cloud Infrastructure</span></div><div><span class="lbl">Date</span><span>April 2026</span></div></div></a>
+      <a class="case" href="work/orbit-audio/"><img src="assets/img/case-3-ring.jpg" width="662" height="662" alt="" loading="lazy">
+        <div class="case__meta up"><div><span class="lbl">Consumer Tech</span><span>Orbit Audio</span></div><div><span class="lbl">Services</span><span>UX/UI Design</span><span>Mobile App</span><span>Development</span></div><div><span class="lbl">Date</span><span>February 2026</span></div></div></a>
+      <a class="case" href="work/kova-home/"><img src="assets/img/case-4-visor.jpg" width="662" height="662" alt="" loading="lazy">
+        <div class="case__meta up"><div><span class="lbl">Smart Home</span><span>Kova Home</span></div><div><span class="lbl">Services</span><span>Product Discovery</span><span>Mobile App</span><span>AI &amp; Automation</span></div><div><span class="lbl">Date</span><span>November 2025</span></div></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section class="pricing" id="pricing">
+  <div class="frame">
+    <pre class="ascii ascii--pricing" aria-hidden="true"></pre>
+
+    <div class="head">
+      <p class="tag tag--glass"><svg><use href="#i-cross"/></svg>Choose how we work together</p>
+      <div class="head__row">
+        <h2>Three ways<br><span class="c60">to work together</span></h2>
+        <p class="head__sub">Whether you need a dedicated team, a fixed-scope project, or a long-term technology partner, we offer engagement models tailored to your business goals.</p>
+      </div>
+    </div>
+
+    <div class="plans">
+      <article class="plan">
+        <div class="plan__top">
+          <div class="plan__head"><svg class="plan__icon"><use href="#i-cross"/></svg><div class="plan__title"><h3>Project-Based</h3><p>Ideal for companies building a new product or delivering a clearly defined project with fixed scope and milestones.</p></div></div>
+          <div class="plan__list"><span class="plan__inc">Includes</span><ul><li>Product Discovery</li><li>UX/UI Design</li><li>Software Development</li><li>QA &amp; Testing</li><li>Launch Support</li></ul></div>
+          <p class="plan__price"><small>from </small>$8,000/<small>project</small></p>
+        </div>
+        <a class="btn btn--dark" href="#contact">Schedule a Call</a>
+      </article>
+      <article class="plan plan--mid">
+        <div class="plan__top">
+          <div class="plan__head"><svg class="plan__icon"><use href="#i-row"/></svg><div class="plan__title"><h3>Dedicated Team</h3><p>Scale your product faster with a dedicated team of engineers, designers, and product specialists working alongside your business.</p></div></div>
+          <div class="plan__list"><span class="plan__inc">Includes</span><ul><li>Dedicated Specialists</li><li>Agile Delivery</li><li>Weekly Progress Reviews</li><li>Priority Support</li><li>Continuous Development</li></ul></div>
+          <p class="plan__price">$12,000/<small>month</small></p>
+        </div>
+        <a class="btn btn--white" href="#contact">Schedule a Call</a>
+      </article>
+      <article class="plan">
+        <div class="plan__top">
+          <div class="plan__head"><svg class="plan__icon"><use href="#i-steps"/></svg><div class="plan__title"><h3>Technology Partner</h3><p>Long-term collaboration for companies that need strategic guidance, continuous product development, and ongoing technical support.</p></div></div>
+          <div class="plan__list"><span class="plan__inc">Includes</span><ul><li>Product Strategy</li><li>Software Development</li><li>Cloud Infrastructure</li><li>AI &amp; Automation</li><li>Continuous Support</li></ul></div>
+          <p class="plan__price">Custom pricing</p>
+        </div>
+        <a class="btn btn--dark" href="#contact">Schedule a Call</a>
+      </article>
+    </div>
+
+    <div class="review">
+      <p class="review__lbl up">Trusted by our clients</p>
+      <figure class="review__body">
+        <blockquote>“Powermatic worked as part of our team from the first week. They planned every release with us<span> and kept the product stable as our user base grew.”</span></blockquote>
+        <figcaption><img src="assets/img/avatar-quote.png" width="45" height="45" alt=""><span><b>Michelle Carter</b><span>Chief Technology Officer, Northbridge Capital</span></span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BLOG ============ -->
+<section class="light blog" id="blog">
+  <div class="frame">
+    <div class="grid" aria-hidden="true">
+      <i class="gl-v" style="left:1.389%"></i>
+      <i class="gl-v" style="left:26.042%"></i>
+      <i class="gl-v" style="left:50.694%"></i>
+      <i class="gl-v" style="left:75.347%"></i>
+      <i class="gl-v" style="left:98.542%"></i>
+      <i class="gl-h" style="top:80px"></i>
+      <i class="gl-h" style="top:887px"></i>
+      <i class="gl-x gl-x--hi" style="left:1.389%;top:73px"></i>
+      <i class="gl-x gl-x--hi" style="left:26.042%;top:73px"></i>
+      <i class="gl-x gl-x--hi" style="left:50.694%;top:73px"></i>
+      <i class="gl-x gl-x--hi" style="left:75.347%;top:73px"></i>
+      <i class="gl-x gl-x--hi" style="left:98.542%;top:73px"></i>
+      <i class="gl-x" style="left:1.389%;top:234px"></i>
+      <i class="gl-x" style="left:1.389%;top:469px"></i>
+      <i class="gl-x" style="left:50.694%;top:469px"></i>
+      <i class="gl-x" style="left:75.347%;top:469px"></i>
+      <i class="gl-x" style="left:98.542%;top:469px"></i>
+      <i class="gl-x" style="left:26.042%;top:470px"></i>
+      <i class="gl-x" style="left:98.542%;top:752px"></i>
+      </div>
+    <div class="head">
+      <p class="tag tag--paper"><svg><use href="#i-cross"/></svg>Explore our latest insights</p>
+      <div class="head__row">
+        <h2>Notes on building<br><span class="cb9">digital products</span></h2>
+        <a class="btn btn--ink" href="blog/">Read All</a>
+      </div>
+    </div>
+    <div class="posts">
+      <a class="post" href="blog/technology-strategy/"><img src="assets/img/post-1.jpg" width="336" height="318" alt="" loading="lazy"><div class="post__data"><div class="post__head"><span class="t10 up">(Technology)</span><h3 style="max-width:285px">How modern businesses can choose the right technology strategy</h3></div><p>Better technology decisions start with the business goal, then the tools that can grow with it.</p><span class="txtlink">Read full article</span></div></a>
+      <a class="post" href="blog/ai-automation-value/"><img src="assets/img/post-2.jpg" width="336" height="380" alt="" loading="lazy"><div class="post__data"><div class="post__head"><span class="t10 up">(AI)</span><h3>Where AI automation creates<br>real business value</h3></div><p>Practical ways companies use AI to cut manual work.</p><span class="txtlink">Read full article</span></div></a>
+      <a class="post" href="blog/idea-to-product/"><img src="assets/img/post-3.jpg" width="336" height="318" alt="" loading="lazy"><div class="post__data"><div class="post__head"><span class="t10 up">(Product)</span><h3>How an idea<br>becomes a product</h3></div><p>What happens between the first sketch and a product people use every day.</p><span class="txtlink">Read full article</span></div></a>
+      <a class="post" href="blog/scalable-software/"><img src="assets/img/post-4.jpg" width="336" height="380" alt="" loading="lazy"><div class="post__data"><div class="post__head"><span class="t10 up">(Development)</span><h3>Building scalable software<br>that grows with your business</h3></div><p>Why architecture matters when a product has to grow with the business.</p><span class="txtlink">Read full article</span></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="light faq" id="faq">
+  <div class="frame">
+    <pre class="ascii ascii--light ascii--faq" aria-hidden="true"></pre>
+    <div class="faq__head">
+      <p class="tag tag--paper"><svg><use href="#i-cross"/></svg>FAQ</p>
+      <div class="faq__intro">
+        <h2>Everything you need<br><span class="cb9">to know before we start</span></h2>
+        <p class="head__sub">Answers to the questions clients ask most<br>before a project starts.</p>
+      </div>
+    </div>
+    <div class="faq__list">
+      <details><summary>What services does Powermatic Technologies provide?</summary><p>Product strategy, UX/UI design, and software development: custom software, SaaS products, AI and automation, cloud infrastructure, and dedicated teams. We stay on after launch for support.</p></details>
+      <details><summary>How do we start working together?</summary><p>We begin with a short call, then a discovery phase that sets goals, scope and a delivery plan you can review before any build starts.</p></details>
+      <details><summary>How long does it take to build a digital product?</summary><p>It depends on scope and integrations. You get a timeline together with the estimate after discovery.</p></details>
+      <details><summary>Can you work with an existing product or team?</summary><p>Yes. We audit what's there, agree on what to keep, and either extend your team or take over a defined part of the product.</p></details>
+      <details><summary>What technologies do you work with?</summary><p>We choose the stack for each project after discovery. Most of our work is web and mobile, on cloud infrastructure.</p></details>
+      <details><summary>How much does a project cost?</summary><p>Fixed-scope projects start at $8,000; dedicated teams from $12,000 a month. We share a clear estimate after discovery.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="light contact" id="contact">
+  <div class="frame">
+    <pre class="ascii ascii--light ascii--contact" aria-hidden="true"></pre>
+    <a class="contact__mail" href="mailto:hello@powermatic.tech">hello@powermatic.tech</a>
+    <span class="contact__pill" aria-hidden="true">Contact us</span>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer__top">
+    <div class="frame">
+      <div class="footer__brand">
+        <a class="logo" href="#top"><img src="assets/svg/logo.svg?v=3" width="189" height="32" alt="Powermatic®"></a>
+        <p>Strategy, design, and engineering<br>for growing businesses.</p>
+      </div>
+      <div class="footer__info up">
+        <div class="info"><span class="lbl">Located:</span><span class="js-clock">New York, USA · 11:08 AM</span></div>
+        <div class="info"><span class="lbl">Business Hours:</span><span>Mon – Fri<br>9:00 AM – 6:00 PM ET</span></div>
+        <div class="info"><span class="lbl">Contact:</span><a href="tel:+15551234567">+1 (555) 123-4567</a><a class="u" href="mailto:hello@powermatic.tech">hello@powermatic.tech</a></div>
+      </div>
+      <nav class="footer__nav up">
+        <div><span class="lbl">Company</span><a href="about/">About Us</a><a href="about/#leadership">Leadership</a><a href="careers/">Careers</a><a href="about/#partners">Partners</a><a href="work/">Case Studies</a><a href="#contact">Contact</a></div>
+        <div><span class="lbl">Services</span><a href="#pricing">Product Strategy</a><a href="#pricing">UX/UI Design</a><a href="#pricing">Software Development</a><a href="#pricing">AI &amp; Automation</a><a href="#pricing">Cloud Infrastructure</a></div>
+        <div><span class="lbl">Resources</span><a href="blog/">Blog</a><a href="#faq">FAQ</a></div>
+        <div><span class="lbl">Socials</span><span class="socials"><a href="#top" aria-label="X"><img src="assets/svg/s-1.svg" alt=""></a><a href="#top" aria-label="Instagram"><img src="assets/svg/s-2.svg" alt=""></a><a href="#top" aria-label="LinkedIn"><img src="assets/svg/s-3.svg" alt=""></a><a href="#top" aria-label="Dribbble"><img src="assets/svg/s-4.svg" alt=""></a></span></div>
+      </nav>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <canvas class="footer__field" aria-hidden="true"></canvas>
+    <div class="frame">
+      <svg class="flogo" viewBox="0 0 189 32" role="img" aria-label="Powermatic®"><defs><clipPath id="flogo-clip"><rect class="flogo__clip" x="34" y="-2" width="160" height="36"/></clipPath></defs><g class="flogo__mark"><g class="pc" style="--dx: -.866; --dy: -.5"><path d="M13.856 0L0 8V13.333L4.619 16V10.667L13.856 5.333Z"/></g><g class="pc" style="--dx: -.866; --dy: .5"><path d="M13.856 10.667L0 18.667V24L9.238 29.333L13.856 26.667V21.333L9.238 24L4.619 21.333L13.856 16Z"/></g><g class="pc" style="--dx: .866; --dy: -.5"><path d="M13.856 21.333L27.713 13.333V8L18.475 2.667L13.856 5.333V10.667L18.475 8L23.094 10.667L13.856 16Z"/></g><g class="pc" style="--dx: .866; --dy: .5"><path d="M13.856 32L27.713 24V18.667L23.094 16V21.333L13.856 26.667Z"/></g></g><g class="flogo__word" clip-path="url(#flogo-clip)"><path transform="translate(-7.33 0)" d="M66.9521 11.4434C71.3488 11.4434 74.0155 14.5915 74.0156 19.1016C74.0156 23.6117 71.3489 26.7607 66.9521 26.7607C62.5272 26.7606 59.8613 23.6117 59.8613 19.1016C59.8614 14.5916 62.5273 11.4435 66.9521 11.4434ZM102.077 11.4434C106.303 11.4434 108.771 14.3362 108.771 18.5625C108.771 18.9878 108.771 19.4702 108.743 19.6973H97.4248C97.4815 22.2218 98.9001 24.8037 102.105 24.8037C104.942 24.8037 106.02 22.903 106.275 21.8818H108.573C107.836 24.5766 105.793 26.7607 102.077 26.7607C97.5102 26.7607 95.042 23.47 95.042 19.0732C95.0421 14.4497 97.794 11.4434 102.077 11.4434ZM147.795 11.4434C150.489 11.4435 152.929 12.5778 152.929 16.123V23.0732C152.929 24.2076 153.099 24.7752 153.666 24.7754C153.751 24.7754 153.837 24.7754 154.007 24.7471V26.335C153.638 26.4201 153.298 26.4766 152.9 26.4766C151.652 26.4766 150.886 25.9948 150.744 24.208H150.688C149.751 25.7679 148.106 26.7324 145.695 26.7324C142.774 26.7324 140.93 25.0586 140.93 22.6191C140.93 19.3005 143.369 18.3927 147.113 17.7119C149.581 17.2581 150.716 16.974 150.716 15.5557C150.716 14.4212 150.091 13.4287 147.709 13.4287C144.958 13.4288 144.163 14.2516 144.021 16.3506H141.639C141.781 13.5707 143.54 11.4434 147.795 11.4434ZM174.768 11.4717C178.341 11.4719 180.781 13.8543 181.121 17.0879H178.738C178.625 15.4995 177.661 13.4572 174.768 13.457C171.335 13.457 170.144 16.3785 170.144 19.1016C170.144 21.8247 171.335 24.7471 174.768 24.7471C177.689 24.7469 178.625 22.7322 178.738 21.002H181.121C180.923 24.2923 178.341 26.7322 174.768 26.7324C170.541 26.7324 167.761 23.6401 167.761 19.1016C167.761 14.5632 170.541 11.4717 174.768 11.4717ZM158.794 11.8682H161.631V13.8545H158.794V22.5625C158.794 24.0942 159.163 24.4912 160.439 24.4912C160.921 24.4912 161.149 24.463 161.631 24.4062V26.335C160.978 26.4484 160.638 26.4766 160.127 26.4766C158 26.4765 156.524 25.7394 156.524 22.4492V13.8545H154.397V11.8682H156.524V7.0459H158.794V11.8682ZM53.084 6.05371C56.7999 6.05373 59.665 7.69925 59.665 11.9541C59.6648 16.2086 56.7997 17.8535 53.084 17.8535H47.5811V26.335H45.0283V6.05371H53.084ZM80.083 23.7822H80.1396L83.3164 11.8682H85.7842L88.9609 23.7822H89.0186L92.3652 11.8682H94.833L90.21 26.335H87.7412L84.5361 14.5918H84.4795L81.2744 26.335H78.8066L74.2109 11.8682H76.7637L80.083 23.7822ZM117.024 11.4717C117.563 11.4717 117.96 11.4999 118.357 11.5566V13.8262C118.017 13.7695 117.762 13.7403 117.422 13.7402C114.756 13.7402 112.968 15.8395 112.968 18.6191V26.335H110.698V11.8682H112.968V14.7334H113.024C113.79 12.8329 114.954 11.4717 117.024 11.4717ZM134.808 11.4717C137.729 11.4718 139.147 13.2023 139.147 16.2373V26.335H136.878V16.8047C136.878 14.9326 136.509 13.4572 134.24 13.457C131.971 13.457 130.553 15.0737 130.553 17.3145V26.335H128.283V16.8047C128.283 14.9327 127.914 13.4572 125.646 13.457C123.376 13.457 121.957 15.0737 121.957 17.3145V26.335H119.688V11.8682H121.957V13.5986H122.015C122.78 12.5776 124.028 11.4718 126.212 11.4717C128.283 11.4717 129.475 12.3509 130.07 13.9678H130.127C131.12 12.6062 132.623 11.4717 134.808 11.4717ZM165.823 26.335H163.555V11.8682H165.823V26.335ZM66.9521 13.4287C63.6903 13.4288 62.2433 16.0099 62.2432 19.1016C62.2432 22.1934 63.6902 24.7753 66.9521 24.7754C70.1859 24.7754 71.6328 22.1934 71.6328 19.1016C71.6327 16.0098 70.1858 13.4287 66.9521 13.4287ZM150.716 18.4492C150.29 18.903 148.872 19.272 147.312 19.584C144.504 20.1513 143.312 20.8323 143.312 22.5059C143.313 23.9241 144.051 24.7471 145.923 24.7471C148.646 24.7469 150.716 23.5268 150.716 20.7471V18.4492ZM189.414 5.59961C193.186 5.59984 196.165 8.52135 196.165 12.4639C196.165 16.4066 193.187 19.3289 189.414 19.3291C185.641 19.3291 182.662 16.4067 182.662 12.4639C182.662 8.52119 185.642 5.59961 189.414 5.59961ZM189.414 6.70605C186.322 6.70605 183.911 9.14525 183.911 12.4639C183.911 15.7827 186.322 18.2227 189.414 18.2227C192.506 18.2224 194.917 15.7825 194.917 12.4639C194.917 9.1454 192.506 6.70629 189.414 6.70605ZM101.964 13.4004C99.4677 13.4004 97.5666 15.1874 97.4248 17.7119H106.36C106.36 15.3293 104.658 13.4005 101.964 13.4004ZM189.641 8.66309C191.456 8.66311 192.363 9.48602 192.363 10.9043C192.363 11.982 191.711 12.5777 190.747 12.8047V12.8613C192.676 13.1736 192.08 16.0095 192.534 16.1514V16.2373H190.719C190.35 15.8969 190.945 13.542 189.13 13.542H188.393V16.2373H186.605V8.66309H189.641ZM47.5811 15.584H53.2539C55.7783 15.584 56.9979 14.4216 56.998 11.9541C56.998 9.48627 55.7785 8.32324 53.2539 8.32324H47.5811V15.584ZM188.393 12.0957H189.187C189.952 12.0957 190.69 11.9536 190.69 11.0459C190.69 10.195 189.952 10.0811 189.187 10.0811H188.393V12.0957ZM166.051 9.06055H163.327V6.33691H166.051V9.06055Z"/></g><line class="flogo__scan" x1="34" y1="4" x2="34" y2="28"/></svg>
+      <div class="footer__legal"><span>© 2026 Powermatic Technologies. All rights reserved.</span><span class="footer__links"><a href="#top">Privacy Policy</a><a href="#top">Terms of Service</a><a href="#top">Cookie Policy</a></span></div>
+    </div>
+  </div>
+</footer>
+
+<!-- menu: Figma frame "PowermaticTechnologies/Menu" (616:370); the links turn on a looping drum (js/main.js) -->
+<nav class="menu" id="menu" aria-label="Menu" hidden>
+  <div class="menu__side">
+    <a class="logo" href="#top"><img src="assets/svg/logo.svg?v=3" width="189" height="32" alt="Powermatic®"></a>
+    <i class="menu__sp menu__sp--fix" style="flex-basis:65px"></i>
+    <div class="menu__info up">
+      <div class="menu__col">
+        <div class="info"><span class="lbl">Located:</span><span class="js-clock">New York, USA · 11:08 AM</span></div>
+        <div class="info menu__hours"><span class="lbl">Business Hours:</span><span>Mon – Fri<br>9:00 AM – 6:00 PM ET</span></div>
+        <div class="info"><span class="lbl">Contact:</span><a href="tel:+15551234567">+1 (555) 123-4567</a><a class="u" href="mailto:hello@powermatic.tech">hello@powermatic.tech</a></div>
+      </div>
+      <div class="info menu__soc"><span class="lbl">Socials</span><span class="socials"><a href="#top" aria-label="X"><img src="assets/svg/s-1.svg" alt=""></a><a href="#top" aria-label="Instagram"><img src="assets/svg/s-2.svg" alt=""></a><a href="#top" aria-label="LinkedIn"><img src="assets/svg/s-3.svg" alt=""></a><a href="#top" aria-label="Dribbble"><img src="assets/svg/s-4.svg" alt=""></a></span></div>
+    </div>
+    <i class="menu__sp" style="flex-grow:70"></i>
+    <figure class="menu__card">
+      <a class="menu__img" href="#about"><img src="assets/img/menu-method.jpg" width="448" height="250" alt="Powermatic® Method"></a>
+      <figcaption class="menu__meta up">
+        <div class="info"><span class="lbl">Education</span><span>Powermatic Method</span></div>
+        <div class="info"><span class="lbl">Services</span><span>Software Development</span><span>Automation</span><span>Data Integration</span></div>
+        <div class="info"><span class="lbl">Year</span><span>July 2026</span></div>
+      </figcaption>
+    </figure>
+    <i class="menu__sp menu__sp--fix" style="flex-basis:67px"></i>
+    <p class="menu__lead">At Powermatic Technologies®, we help transform ideas into scalable digital products through strategy, design, and engineering.</p>
+    <i class="menu__sp" style="flex-grow:122"></i>
+    <div class="menu__legal"><span>© 2026 Powermatic Technologies. All rights reserved.</span><span class="menu__links"><a href="#top">Privacy Policy</a><a href="#top">Terms of Service</a><a href="#top">Cookie Policy</a></span></div>
+  </div>
+  <div class="menu__drum">
+    <ul class="menu__list">
+      <li><a href="#top">Home</a></li><li><a href="#pricing">Services</a></li><li><a href="about/">About Us</a></li><li><a href="about/#leadership">Leadership</a></li><li><a href="careers/">Careers</a></li><li><a href="about/#partners">Partners</a></li><li><a href="work/">Case Studies</a></li><li><a href="blog/">Blog</a></li><li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<template id="ascii-art">                                                                                                                                                                
+                                                                                                                                                                
+                                                                                                                                                                
+                                                                                                                                                                
+                                                                                                                                                                
+                                                                                                                                                                
+                                                                                                                                                                
+                                                                                                                                                                
+                                                                                                                                                                
+                                                                                                 ..::+:..                                                       
+                                                                                             ..-:_...                                                           
+                                                                                         ....-..  .                                                             
+                                                                                     ............                                                               
+                                                                                   ... .  ..                                                                    
+                                                                                    ... ..                  ... ..  ....     ..                                 
+                                                                   ..           ....              .....:+=++++++=+++:::__:+::+::::__-...                        
+                                                                 .-            ..              ..-_+=======+::++:::+:::::::::+++::++++++::__...   --.....       
+                                                                -.         ..               .-__--..--_---............._::-...      ..-_:::+++++++++++::++:_-.. 
+                                                              .-                          ...   .                          .....--......     ..-:::+::+++++==::+
+          .                                                  .-        .     ....     ..     ...._::-___:::--_:_-..     .--.         ...-----....   ...::++++::_
+          -                                                 ...      .    .-..     .    .._::::++++++++:::_..      .._:::.... .--..            .....       .._::
+          _.                                                .            ._.     .  .-:++++:::___-.....               ..       ..............                   
+          :-                                                         .....  ....._::::+::_-....  ...-..     ....                     ......-_:_-.               
+          .: .                                           .       .  _:-.. ...-:::+:::-.........    .                                            ..              
+           _..                                           .      .:_-. . -..-:++___--_-..                                                                        
+           _..                                          ..     .-_-. .-_. ++:::::..                                                                             
+        .  -_ .                                         -.   .......-:+-:+:::::-                                                                                
+        ..  .  .                                            .   _.-_::::+++++:.                                                                                 
+       ...     .                                           . . ...:_:::+::__..                                                                                  
+       _..    .                                            .   ._:..-++:....                                                                                    
+        -.       .                                         .  ..- .:++:...                                                                                      
+         -     . .                                        .    - .:::...                ................                                                        
+         .      .                                         . .-...--. .            ....-.-:::::+::::::_-.....                                                    
+          .                                               .._.-...              ....-.--._-.-_+++++::::++:..  .                                                 
+                                                          ..-..               -::::__-_::::___:::++++++:_:::-.  .                                               
+             -                                             .... ...        ..___:+:::--.--___:_--_:+:+++::_::::_...                                             
+              -                                             ...         ..:-+=====:::---..:_.__-._-:++++++::___+_.  .                                           
+               _                                                     ..-+==_XXXXX=X=++::_...--__.---:++:++::::.-::.   ...                                       
+        .       -_                                              .    . :=XX=XXXXXXXXXXX=+:_....-.---_::::::--:+-..:.   ..--.                                    
+          .      .:                                             . ... .-=XXXXXXXXXXXXX=+++_..-..--______:__:-..::-.::.    .:.                                   
+       .   .       -.                                            ..-..--+=XXXXXXXXXXXXX+-.:.  ..--.:-_-_::_:+:..::-.:::.   .-_                                  
+        .   ..      .-.                                           ....._:=XXXXXXXXXXXX+::_.-  ...:.::.:-_:--_+_ .__-.___  .....                                 
+          -.. .       ._.                      .                  ...--_::===X=XXXXX==:-:_. .   .:-_-.-_._:_.:....--..__::. ...          .                      
+          .:_.          ::.                     ...                ..:::_:_:+=XXX====::.:_... ...._-:.-:.-:_.:... ..-..:_::-.-..                                
+            .-.           _+.                     ...                  ....::+++:::_:--_:-... ....:.:..:.._:.--  ....-.-:_:+:..           .                     
+            . ..     .....  _..       .      ........_--.                    .......-.:::.-.. ..-.-_+:--...::.:. .. ....-::+:_            .                     
+             ..        -_-..  .-.      ..      .........::_..                    ..-_:_::..:. .._.__+:-..--::.:-... . .--__:+:.          ..                     
+                ..       .:.     ..      .        -_.-_. .-__::-.               .-_::___:_--  ....__::-.-_:+_.:.. ..   :..:_:::          .                      
+                   ..     ...      .__.             .._:::_-...-__::_--:::__--::::::::::--_.  .. .-_+:-._+:+_--.... .  .._:_:_.-         .                      
+                      ..... ..-.      -::.      ...   .-_:_::___--_::_--__::::::_-_::-..:::   .-.._:+-.._=:+__-.....-   :._:-: _.       .                       
+                         ..-.  ..--..    ._:..     .....    ..-_::::_::::::+::.._++_.._:-.. .......::..:++++-_:.:_..-.  :..+-+-.:                               
+                             ......-_::..-_::---...   .....-......-:::++:::-..::.-.._::-.  . .....-.--.+::++_-:.+:_... ._..+_:: :.   ..                         
+                                  .--..---_::-.   .---.-.........---.....--__-....-....    .-_.-......::+:=:.._.::-.-- --. +__+.-:    .                         
+                                      ..---..-__:_--..      ........---__:_-...  .         .:..... . _:+:++- _--::-.-_.-.- ::-:_.+. ...                         
+                                            .........-__.....-..___::-...                  - .    ...:+::++.-___.__.-- --_.::-:: :- ...                         
+                                                                                          .        -:++::+:---:--.:._..:-:.:+.:+.-:   ....                      
+                                                                                                 ..:++::+:-_-++-.-_.-.-:-_.::.::..:        .                    
+                                                                                                 -_++:::+-:.:++  ::.-.:__..::.::..:                             
+                                                                                              . :::+::::____+:- .:_.--:-. .::-::.-:                             
+                                                                                               _::::::::.:-+:_  -:..--:..._+:__+.._                             
+                                                                                             .::::-:::+.:-:+-  .:: .:.:.. :+:--+...                             
+                                                                                            -+:::.::::-__._:   _:...::-...++:_:_.-.                             
+                                                                                        ._:++:::.:::+-_-..:   .::.-+_:...-:+--+- -                              
+                                                                                      .:+++::++._:::_-_..:    :+--::--...-::..:. .                              
+                                                                                     .:++:-:+:..::+-__-.:.   _+_.::......-:- ._  .                              
+                                                                                   ..._-:._+:..::+-:::::.   -::..-. ..-._:+.    .                               
+                                                                                     ....:+_. .::-:::::.    ::...  ..-.-:+-     .                               
+                                                                                   .-.  _+_. .:+_:_:_:.    _-. .   ._-.+::.                                     
+                                                                                  .    :+:-:::::_-.._.     ...    .._.:_:-                                      
+                                                                                     ._:.  :+:--.. .       .     ..--.--_                                       
+                                                                                   .::.  .::---.  .             ..:..:._.                                       
+                                                                                 .::.  .:+:-:-.                 -_..:...                                        
+                                                                               .::.   _+:--_.                  ..  ..._                                         
+                                                                             .__.   .:::_-.                   ..  --.:                                          
+                                                                           ._-    .:+::..                    .   -. .                                           
+                                                                         ...    ._::-.                          .. .                                            
+                                                                       ...    . __.                                                                             
+                                                                               .                                                                                
+                                                                            ...                                .                                                
+                                                                           .--.                               _                                                 </template>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="js/main.js?v=21" defer></script>
+<pk-demo case="https://helloprokhorov.com/work/powermatic/"></pk-demo>
+<script src="../_shared/demo.js" type="module"></script>
+</body>
+</html>
