@@ -1,7 +1,8 @@
 /* Live demos (live.helloprokhorov.com/<case>/): the frame every demo shares.
 
    <pk-demo case="https://helloprokhorov.com/work/<case>/"></pk-demo>
-     a quiet pill at the lower left: whose site this is, and the way back to the case.
+     a glass pill at the bottom centre: whose site this is, and the way back to the case.
+     It folds to mark + back arrow while scrolling down, opens on scroll up, hover or focus.
 
    <a href="https://helloprokhorov.com/work/<case>/#<section>" data-demo="Services"
       data-demo-thumb="thumbs/services.avif">Services</a>
@@ -16,17 +17,61 @@ const CSS = `
   .pill, dialog { font: 400 14px/1.35 "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: -0.01em; -webkit-font-smoothing: antialiased; }
   a { color: inherit; text-decoration: none; }
 
+  /* the pill: centred at the bottom, dark glass. Expanded = mark, who, "Back to the case";
+     compact (scrolling down) = mark + round back button. Scrolling up, hover or focus opens it again. */
   .pill {
-    position: fixed; left: 12px; bottom: 12px; z-index: 2147483000;
-    display: flex; align-items: center; gap: 2px; padding: 4px;
-    border-radius: 999px; background: rgb(18 18 18 / 0.86); color: #fff;
-    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-    box-shadow: 0 6px 24px rgb(0 0 0 / 0.18);
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    position: fixed; left: 0; right: 0; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 2147483000;
+    width: max-content; max-width: calc(100vw - 24px); margin-inline: auto;
+    display: flex; align-items: center; padding: 8px;
+    border-radius: 999px; color: #fff; isolation: isolate; overflow: hidden;
+    background: linear-gradient(180deg, rgb(40 40 40 / 0.58), rgb(12 12 12 / 0.66));
+    backdrop-filter: blur(20px) saturate(1.5); -webkit-backdrop-filter: blur(20px) saturate(1.5);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.12),
+      inset 0 1px 0 rgb(255 255 255 / 0.2),
+      0 12px 40px rgb(0 0 0 / 0.28), 0 2px 8px rgb(0 0 0 / 0.16);
   }
-  .pill__who { display: flex; align-items: center; gap: 8px; padding: 4px 10px 4px 8px; color: rgb(255 255 255 / 0.72); }
-  .pill__dot { width: 6px; height: 6px; border-radius: 50%; background: #3ddc84; }
-  .pill__back { padding: 4px 12px; border-radius: 999px; background: #fff; color: #121212; transition: background-color 0.3s; }
-  .pill__back:hover { background: #e6e6e6; }
+  /* the soft light in the middle of the glass */
+  .pill::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(40% 90% at 55% 100%, rgb(255 255 255 / 0.1), transparent 70%);
+  }
+  .pill__mark { display: grid; place-items: center; flex: none; width: 44px; height: 44px; }
+  .pill__mark svg { width: 20px; height: 20px; fill: currentColor; }
+
+  /* parts that fold away in the compact state */
+  .pill__fold {
+    display: grid; grid-template-columns: 1fr; opacity: 1;
+    transition: grid-template-columns 0.6s var(--ease), opacity 0.3s ease 0.1s;
+  }
+  .pill__fold > span { min-width: 0; overflow: hidden; white-space: nowrap; }
+  .pill__fold i { display: block; font-style: normal; }   /* paddings live here, so the fold closes to 0 */
+  .pill__who i { padding: 0 28px 0 2px; color: rgb(255 255 255 / 0.56); }
+  .pill__who b { font-weight: 400; color: #fff; }
+
+  .pill__back {
+    display: flex; align-items: center; flex: none; height: 44px; padding: 0 14px;
+    border-radius: 999px; background: rgb(255 255 255 / 0.08);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14), inset 0 1px 0 rgb(255 255 255 / 0.12);
+    transition: background-color 0.3s;
+  }
+  .pill__back:hover { background: rgb(255 255 255 / 0.16); }
+  .pill__back svg { flex: none; width: 16px; height: 16px; }
+  .pill__back .pill__fold i { padding: 0 4px 0 8px; }
+
+  .pill.is-compact .pill__fold { grid-template-columns: 0fr; opacity: 0; transition: grid-template-columns 0.6s var(--ease), opacity 0.2s ease; }
+  .pill.is-compact:focus-within .pill__fold { grid-template-columns: 1fr; opacity: 1; }
+  @media (hover: hover) {
+    .pill.is-compact:hover .pill__fold { grid-template-columns: 1fr; opacity: 1; transition: grid-template-columns 0.6s var(--ease), opacity 0.3s ease 0.1s; }
+  }
+  @media (max-width: 420px) {
+    .pill__who .opt { display: none; }
+    .pill__who i { padding-right: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pill__fold, .pill.is-compact .pill__fold { transition: none; }
+  }
 
   dialog {
     width: min(440px, calc(100vw - 24px)); max-height: calc(100svh - 24px); margin: auto; padding: 0; border: 0; border-radius: 16px;
@@ -55,6 +100,9 @@ const CSS = `
   @keyframes fade { from { opacity: 0; } }
 `;
 
+// the Prokhorov® mark (assets/favicon.svg)
+const MARK = 'M30.121 22.9744L38.1124 10.3932L25.7867 18.188L24.2968 6.97436L23.2133 17.9145L1 0L18.879 23.2479L14.8156 24.2051L18.7435 25.0256L10.8876 37.6068L23.3487 29.812L24.8386 41.1624L25.9222 30.2222L48 48L30.121 24.8889L34.3199 23.9316L30.121 22.9744Z';
+
 class PkDemo extends HTMLElement {
   connectedCallback() {
     if (this.shadowRoot) return;
@@ -62,9 +110,13 @@ class PkDemo extends HTMLElement {
     const root = this.attachShadow({ mode: 'open' });
     root.innerHTML = `
       <style>${CSS}</style>
-      <nav class="pill" aria-label="Live demo">
-        <span class="pill__who"><i class="pill__dot" aria-hidden="true"></i>Live demo by Prokhorov®</span>
-        <a class="pill__back" href="${caseUrl}">Back to the case ↗</a>
+      <nav class="pill" aria-label="Live demo by Prokhorov®">
+        <span class="pill__mark" aria-hidden="true"><svg viewBox="1 0 47 48"><path d="${MARK}"/></svg></span>
+        <span class="pill__fold pill__who" aria-hidden="true"><span><i><span class="opt">Live demo by </span><b>Prokhorov®</b></i></span></span>
+        <a class="pill__back" href="${caseUrl}" aria-label="Back to the case">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"/></svg>
+          <span class="pill__fold"><span><i>Back to the case</i></span></span>
+        </a>
       </nav>
       <dialog aria-labelledby="t">
         <div class="shot" hidden><img alt=""></div>
@@ -78,10 +130,28 @@ class PkDemo extends HTMLElement {
           </div>
         </div>
       </dialog>`;
+    this.foldOnScroll(root.querySelector('.pill'));
     this.dialog = root.querySelector('dialog');
     this.dialog.querySelector('[data-stay]').addEventListener('click', () => this.dialog.close());
     // a click on the backdrop (outside the panel) closes it, as Esc does
     this.dialog.addEventListener('click', (e) => { if (e.target === this.dialog) this.dialog.close(); });
+  }
+
+  // scrolling down folds the pill, scrolling up (or reaching the top) opens it again
+  foldOnScroll(pill) {
+    let last = window.scrollY, ticking = false;
+    const update = () => {
+      ticking = false;
+      const y = window.scrollY, dy = y - last;
+      if (y < 80) pill.classList.remove('is-compact');
+      else if (dy > 6) pill.classList.add('is-compact');
+      else if (dy < -6) pill.classList.remove('is-compact');
+      else return;
+      last = y;
+    };
+    window.addEventListener('scroll', () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
   }
 
   open({ title, href, thumb }) {
