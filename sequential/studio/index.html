@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Studio — Sequential · Live Demo · Prokhorov®</title>
+  <meta name="description" content="A live demo of the Sequential website, designed and built by Prokhorov®.">
+  <link rel="canonical" href="https://helloprokhorov.com/work/sequential/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../_shared/demo.css">
+  <style>
+    @font-face { font-family: "Editorial"; src: url(../fonts/PPEditorialNew-Regular.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+    @font-face { font-family: "Editorial"; src: url(../fonts/PPEditorialNew-Italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+
+    :root {
+      --u: clamp(.7px, min(100vw / 1440, 100svh / 900), 3px);
+      --paper: #c6c6c3;
+      --ink: #141414;
+
+      --ink-2: #6e6e6b;
+      --dark: #161616;
+      --white: #f4f4f2;
+      --white-2: #8f8f8c;
+      --mute-h: #8a8a8a;
+      --line: rgba(20, 20, 20, .3);
+      --line-d: rgba(255, 255, 255, .2);
+      --line-q: rgba(244, 244, 242, .16);
+      --q-gap: calc(var(--u) * 72);
+      --pad: calc(var(--u) * 24);
+      --head: calc(var(--u) * 136);
+      --expo: cubic-bezier(.16, 1, .3, 1);
+      --quart: cubic-bezier(.76, 0, .24, 1);
+    }
+    * { box-sizing: border-box; }
+
+    html.lenis, html.lenis body { height: auto; }
+    .lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+    html, body { margin: 0; }
+    body {
+      font-family: Inter, Helvetica, sans-serif;
+      font-weight: 500;
+      color: var(--ink);
+      background: var(--paper);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    .sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+    .lbl {
+      font-size: calc(var(--u) * 15);
+      line-height: 1.2;
+      letter-spacing: -.02em;
+      font-weight: 600;
+    }
+    .lbl.sub { color: var(--ink-2); }
+
+    .top {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 40;
+      color: #fff;
+      mix-blend-mode: difference;
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--pad);
+      align-items: start;
+      padding: calc(var(--u) * 18) var(--pad) 0;
+      font-size: calc(var(--u) * 20);
+      font-weight: 500;
+      line-height: 1.06;
+      letter-spacing: -.025em;
+      pointer-events: none;
+    }
+    .top > * { pointer-events: auto; }
+    .logo {
+      grid-column: 1 / 4;
+      justify-self: start;
+      font-size: calc(var(--u) * 28);
+      font-weight: 700;
+      letter-spacing: -.055em;
+      line-height: .9;
+    }
+
+    .logo, .mnu-logo { display: inline-flex; align-items: center; gap: .26em; }
+    .logo-s { flex: none; display: block; height: 1.72em; width: calc(1.72em * 32.855 / 48); margin-block: -.41em; fill: currentColor; }
+    .logo-w { display: block; white-space: nowrap; }
+
+    .top .logo .logo-w {
+      --lw: clamp(0, calc((var(--lc, 0) - .08) / .55), 1);
+      clip-path: inset(-.7em calc(var(--lw) * (100% + .3em) - .3em) -.3em -.3em);
+      translate: calc(var(--lw) * -.5em) 0;
+      opacity: calc(1 - var(--lw) * .4);
+      filter: blur(calc(var(--lw) * 3px));
+    }
+    .top.l-compact .logo .logo-w { visibility: hidden; }
+    .logo sup { font-size: .42em; font-weight: 600; letter-spacing: 0; margin-left: .08em; vertical-align: .9em; }
+    .nav, .soc { display: flex; flex-direction: column; align-items: flex-start; }
+    .nav { grid-column: 4 / 7; }
+    .soc { grid-column: 7 / 10; }
+
+    .logo, .nav, .soc, .adr { grid-row: 1; }
+    .top .dim, .adr dt { color: var(--mute-h); }
+    .nav sup { font-size: .58em; font-weight: 500; letter-spacing: 0; margin-left: .12em; vertical-align: .6em; }
+    .lang { margin-top: 1.06em; }
+    .lang b { font-weight: 500; color: var(--mute-h); }
+    .adr {
+      grid-column: 10 / 13;
+      margin: 0;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      column-gap: calc(var(--u) * 18);
+      row-gap: calc(var(--u) * 12);
+    }
+    .adr dt, .adr dd { margin: 0; }
+    .adr .go-brief { grid-column: 2; }
+
+    @media (min-width: 901px) {
+      .top .nav > *, .top .soc > *, .top .adr > * {
+        --ci: clamp(0, calc((var(--c, 0) - var(--i, 0) * .07) / .5), 1);
+        clip-path: inset(-.2em -1em calc(var(--ci) * (100% + .4em) - .2em) -1em);
+        translate: 0 calc(var(--ci) * -.7em);
+        opacity: calc(1 - var(--ci) * .4);
+        filter: blur(calc(var(--ci) * 3px));
+      }
+      .top.compact .nav > *, .top.compact .soc > *, .top.compact .adr > * { visibility: hidden; pointer-events: none; }
+      .top .menu-btn {
+        --m: clamp(0, calc((var(--c, 0) - .42) / .5), 1);
+        display: block; grid-column: 12 / 13; grid-row: 1; justify-self: end;
+        clip-path: inset(calc((1 - var(--m)) * 100%) -1em -.2em -1em);
+        translate: 0 calc((1 - var(--m)) * .9em);
+        visibility: hidden;
+      }
+      .top.m-on .menu-btn { visibility: visible; }
+    }
+    button.menu-btn { appearance: none; background: none; border: 0; padding: 0; margin: 0; font: inherit; letter-spacing: inherit; color: inherit; cursor: pointer; }
+    button.menu-btn:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
+
+    .mnu {
+      position: fixed; inset: 0;
+      z-index: 60;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      background: var(--white);
+      color: var(--ink);
+      visibility: hidden;
+    }
+    .mnu.open, .mnu.closing { visibility: visible; }
+    .mnu-in {
+      position: relative;
+      min-height: 100%;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: calc(var(--u) * 96) var(--pad) calc(var(--u) * 96);
+    }
+    .mnu-sign { position: absolute; top: calc(var(--u) * 14); left: var(--pad); height: calc(var(--u) * 34); color: inherit; }
+    .mnu-sign svg { height: 100%; width: auto; fill: currentColor; display: block; }
+    .mnu .mnu-close {
+      all: unset; cursor: pointer; display: block; overflow: hidden;
+      position: absolute; top: calc(var(--u) * 14); right: var(--pad);
+      font-size: calc(var(--u) * 20); font-weight: 500; line-height: 1.25; letter-spacing: -.02em;
+    }
+    .mnu-close:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
+    .mnu .roll::after { color: var(--ink); }
+
+    .mnu-c { position: absolute; margin: 0; display: flex; flex-direction: column; align-items: flex-start; text-transform: uppercase; letter-spacing: 0; }
+    .mnu-c .k { color: var(--ink-2); }
+    .mnu-c.tl { top: calc(var(--u) * 74); left: var(--pad); }
+    .mnu-c.bl { bottom: calc(var(--u) * 28); left: var(--pad); }
+    .mnu-c.br { bottom: calc(var(--u) * 28); right: var(--pad); align-items: flex-end; text-transform: none; }
+
+    .mnu-list {
+      position: relative; z-index: 1;
+      list-style: none; margin: 0; padding: 0;
+      display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--pad);
+      font-family: Editorial, Georgia, serif; font-size: calc(var(--u) * 128); font-weight: 400;
+      line-height: .84; letter-spacing: -.015em; text-transform: uppercase;
+    }
+    .mnu-list li { grid-column: var(--c) / -1; justify-self: start; display: flex; align-items: center; gap: .12em; }
+    .mnu-list a { position: relative; display: block; white-space: nowrap; padding: .1em 0 .04em; clip-path: inset(-.1em -.6em -.1em -.1em); }
+    .mnu-list a > span { display: inline-block; }
+    .mnu-list sup { font-family: Inter, Helvetica, sans-serif; font-size: calc(var(--u) * 15); font-weight: 600; letter-spacing: -.02em; vertical-align: calc(var(--u) * 78); margin-left: .25em; color: var(--ink-2); text-transform: none; }
+    .mnu-list .sq { display: block; width: calc(var(--u) * 26); height: calc(var(--u) * 10); background: linear-gradient(90deg, currentColor 0 38%, transparent 38% 62%, currentColor 62%); }
+    .mnu-list .sq { clip-path: inset(0 100% 0 0); }
+    .mnu-list li.on .sq { clip-path: inset(0); }
+
+    .mnu-ph { position: absolute; margin: 0; width: calc(var(--u) * 212); }
+    .mnu-ph .im { position: relative; display: block; aspect-ratio: 1.22; overflow: hidden; background: #b9b9b6; }
+    .mnu-ph img { width: 100%; height: 100%; object-fit: cover; }
+    .mnu-ph figcaption { position: absolute; top: 50%; right: calc(100% + var(--u) * 12); translate: 0 -50%; text-transform: uppercase; letter-spacing: 0; }
+    .mnu-ph.p1 { left: 11%; top: 27%; }
+    .mnu-ph.p2 { right: var(--pad); top: 36%; }
+    .mnu-ph.p3 { left: 71%; top: 73%; }
+    .mnu-ph { transition: opacity .6s var(--expo); }
+
+    .mnu.ready .mnu-list a { transition: color .6s var(--expo); }
+    .mnu.ready .mnu-list:has(a:hover) a { color: var(--ink-2); }
+    .mnu.ready .mnu-list:has(a:hover) li:has(a:hover) a { color: var(--ink); }
+    .mnu.ready .mnu-in:has(li[data-p] a:hover) .mnu-ph { opacity: .28; }
+    .mnu.ready .mnu-in:has(li[data-p="1"] a:hover) .mnu-ph.p1,
+    .mnu.ready .mnu-in:has(li[data-p="2"] a:hover) .mnu-ph.p2,
+    .mnu.ready .mnu-in:has(li[data-p="3"] a:hover) .mnu-ph.p3 { opacity: 1; }
+    .mnu.ready.open .mnu-list li .sq { transition: clip-path .55s var(--expo); }
+    .mnu.ready .mnu-list:has(a:hover) li:not(:has(a:hover)) .sq { clip-path: inset(0 100% 0 0); }
+    .mnu.ready .mnu-list li:has(a:hover) .sq { clip-path: inset(0); transition: clip-path .7s var(--expo) .1s; }
+
+    @media (prefers-reduced-motion: no-preference) {
+
+      .mnu { clip-path: inset(0 0 100% 0); }
+      .mnu.open { clip-path: inset(0); transition: clip-path .9s var(--quart); }
+      .mnu.closing { clip-path: inset(0 0 100% 0); transition: clip-path .75s var(--quart) .28s; }
+      .mnu-list a > span { will-change: transform; backface-visibility: hidden; }
+
+      .mnu .mnu-list a > span { transform: translateY(110%); }
+      .mnu .mnu-list li.on .sq { clip-path: inset(0 100% 0 0); }
+      .mnu .mnu-ph .im { clip-path: inset(100% 0 0 0); }
+      .mnu .mnu-ph img { scale: 1.12; }
+      .mnu :is(.mnu-c, .mnu-sign, .mnu-close, .mnu-ph figcaption) { opacity: 0; }
+
+      .mnu.open :is(.mnu-c, .mnu-sign, .mnu-close) { opacity: 1; transition: opacity .8s ease calc(.45s + var(--i, 0) * .06s); }
+      .mnu.open .mnu-list a > span { transform: none; transition: transform 1.2s var(--expo) calc(.36s + var(--k, 0) * .07s); }
+      .mnu.open .mnu-list li.on .sq { clip-path: inset(0); transition: clip-path .8s var(--expo) 1.05s; }
+      .mnu.open .mnu-ph .im { clip-path: inset(0); transition: clip-path 1.2s var(--expo) calc(.55s + var(--k, 0) * .09s); }
+      .mnu.open .mnu-ph img { scale: 1; transition: scale 1.6s var(--expo) calc(.55s + var(--k, 0) * .09s); }
+      .mnu.open .mnu-ph figcaption { opacity: 1; transition: opacity .8s ease calc(.8s + var(--k, 0) * .09s); }
+
+      .mnu.closing .mnu-list a > span { transform: translateY(-110%); transition: transform .55s var(--quart) calc(var(--k, 0) * .035s); }
+      .mnu.closing .mnu-list li .sq { clip-path: inset(0 100% 0 0); transition: clip-path .4s var(--quart); }
+      .mnu.closing .mnu-ph .im { clip-path: inset(0 0 100% 0); transition: clip-path .5s var(--quart); }
+      .mnu.closing :is(.mnu-c, .mnu-sign, .mnu-close, .mnu-ph figcaption) { opacity: 0; transition: opacity .3s ease; }
+    }
+    @media (prefers-reduced-motion: reduce) { .mnu, .mnu.open { transition: none; } }
+    @media (max-width: 900px) {
+      .mnu-in { padding: calc(var(--head) + 8px) var(--pad) 104px; justify-content: flex-start; }
+      .mnu-close { top: calc((var(--head) - 1.05em) / 2); font-size: 20px; }
+      .mnu-sign { top: calc((var(--head) - 30px) / 2); height: 30px; }
+      .mnu-in > nav { margin: auto 0; padding: 24px 0 8px; }
+      .mnu-list { font-size: 16.5vw; }
+      .mnu-list li { grid-column: var(--cm, 1) / -1; }
+      .mnu-list sup { font-size: 13px; vertical-align: 10vw; }
+      .mnu-ph { display: none; }
+      .mnu-c { position: static; font-size: 15px; }
+      .mnu-c.tl { order: 2; flex-direction: row; gap: 18px; margin-top: 40px; }
+      .mnu-c.bl { order: 3; margin-top: 18px; }
+      .mnu-c.br { order: 4; align-items: flex-start; margin-top: 18px; }
+    }
+
+    .roll {
+      position: relative;
+      display: block;
+      overflow: hidden;
+      transition: color .5s var(--expo);
+    }
+    .roll span { display: block; transition: transform .7s var(--expo); }
+    .roll::after {
+      content: attr(data-t);
+      position: absolute; left: 0; top: 100%;
+      color: #fff;
+      transition: transform .7s var(--expo);
+    }
+    .roll:hover span, .roll:hover::after, .roll:focus-visible span, .roll:focus-visible::after { transform: translateY(-100%); }
+    .menu-btn { display: none; }
+
+    .top .cur { color: #fff; }
+
+    body { background: var(--white); }
+
+    @media (min-width: 901px) {
+      .top, .st {
+        --u: max(clamp(.7px, min(100vw / 1440, 100svh / 900), 3px), 100vw / 1600);
+        --pad: calc(var(--u) * 24);
+        --head: calc(var(--u) * 136);
+      }
+    }
+    .st { padding: 0 var(--pad); }
+    .g12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--pad); }
+    .ed { font-family: Editorial, Georgia, serif; font-weight: 400; }
+    .tx21 { font-family: Editorial, Georgia, serif; font-size: calc(var(--u) * 21); line-height: 1.06; letter-spacing: -.005em; text-wrap: pretty; margin: 0; }
+
+    .s1 { padding-top: calc(var(--head) + var(--u) * 44); }
+    .s1-row { align-items: center; font-size: calc(var(--u) * 20); font-weight: 500; letter-spacing: -.025em; line-height: 1.06; }
+    .s1-row h1 { grid-column: 1 / 3; margin: 0; font: inherit; font-size: calc(var(--u) * 34); line-height: 1; letter-spacing: -.035em; }
+    .s1-yr { grid-column: 3 / 6; }
+    .s1-ph { grid-column: 6 / 8; justify-self: center; width: calc(var(--u) * 132); aspect-ratio: 3 / 4; }
+    .s1-ad { grid-column: 9 / 11; }
+    .s1-go { grid-column: 11 / 13; justify-self: end; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+    .s1-st { margin: calc(var(--u) * 92) 0 0; font-size: calc(var(--u) * 76); line-height: .98; letter-spacing: -.028em; }
+
+    .s2 { margin-top: calc(var(--u) * 120); align-items: end; }
+    .s2-big { grid-column: 4 / 10; grid-row: 1; aspect-ratio: 3 / 4; }
+    .s2-sq { grid-column: 1 / 4; grid-row: 1; justify-self: center; align-self: center; width: calc(var(--u) * 150); aspect-ratio: 1; margin-top: 30%; }
+    .s2-cap { grid-column: 10 / 13; grid-row: 1; margin: 0; }
+    .s2-cap span { display: block; }
+
+    .s3 { margin-top: calc(var(--u) * 120); padding-top: calc(var(--u) * 18); border-top: 1px solid var(--line); row-gap: calc(var(--u) * 34); margin-bottom: 0; }
+    .s3 > div { grid-column: span 3; display: grid; grid-template-columns: calc(var(--u) * 96) 1fr; column-gap: calc(var(--u) * 12); align-items: start; }
+    .s3 dt { color: var(--ink-2); }
+    .s3 dd { margin: 0; font-size: calc(var(--u) * 18); line-height: 1.2; letter-spacing: -.02em; font-weight: 500; }
+
+    .s4 { margin-top: calc(var(--u) * 200); }
+    .s4-st { margin: 0 auto; max-width: 21em; text-align: center; font-size: calc(var(--u) * 64); line-height: 1; letter-spacing: -.028em; text-wrap: balance; }
+    .s4-tx { margin-top: calc(var(--u) * 56); }
+    .s4-tx p { grid-column: 7 / 13; text-indent: calc((100% - 5 * var(--pad)) / 6 * 2 + 2 * var(--pad)); }
+    .s4-tx p .rv { text-indent: 0; white-space: nowrap; }
+    .s4-tx p .rv:first-child { text-indent: calc((100% - 5 * var(--pad)) / 6 * 2 + 2 * var(--pad)); }
+    .s4-ph { margin-top: calc(var(--u) * 88); align-items: start; }
+    .s4-a { grid-column: 1 / 6; aspect-ratio: 4 / 5; }
+    .s4-b { grid-column: 6 / 13; aspect-ratio: 4 / 3; }
+
+    .s5 { margin-top: calc(var(--u) * 200); padding-bottom: calc(var(--u) * 200); row-gap: calc(var(--u) * 150); align-items: start; }
+    .at { display: grid; column-gap: var(--pad); align-items: end; }
+    .at .tx { display: flex; flex-direction: column; gap: calc(var(--u) * 10); }
+    .at .no { font-family: Editorial, Georgia, serif; font-size: calc(var(--u) * 24); color: var(--ink-2); line-height: 1; }
+    .at h3 { margin: 0; font-family: Editorial, Georgia, serif; font-weight: 400; font-size: calc(var(--u) * 46); line-height: 1; letter-spacing: -.03em; }
+    .at .cr { color: var(--ink-2); }
+    .at .tx21 { margin-top: calc(var(--u) * 8); max-width: 19em; }
+    .at .in { margin-top: calc(var(--u) * 8); }
+    .at .in .k { color: var(--ink-2); }
+    .at .in a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .5s var(--expo); }
+    .at .in a:hover, .at .in a:focus-visible { background-size: 100% 1px; }
+
+    .at1 { grid-column: 1 / 9; grid-template-columns: repeat(8, minmax(0, 1fr)); }
+    .at1 figure { grid-column: 1 / 6; aspect-ratio: 4 / 3; }
+    .at1 .tx { grid-column: 6 / 9; }
+    .at2 { grid-column: 9 / 13; margin-top: calc(var(--u) * 260); grid-template-columns: 1fr; row-gap: calc(var(--u) * 22); }
+    .at2 figure { aspect-ratio: 4 / 5; }
+    .at3 { grid-column: 2 / 9; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+    .at3 figure { grid-column: 1 / 4; aspect-ratio: 4 / 5; }
+    .at3 .tx { grid-column: 4 / 8; }
+    .at4 { grid-column: 9 / 13; margin-top: calc(var(--u) * -120); grid-template-columns: 1fr; row-gap: calc(var(--u) * 22); }
+    .at4 figure { aspect-ratio: 3 / 4; }
+
+    .ph { margin: 0; overflow: hidden; position: relative; background: #e2e2df; }
+    .ph img { position: absolute; left: 0; top: -7%; width: 100%; height: 114%; object-fit: cover; translate: 0 var(--py, 0); }
+
+    .rv { display: block; clip-path: inset(-.1em -.4em -.22em -.2em); }
+    .rv > span { display: block; }
+    @media (prefers-reduced-motion: no-preference) {
+      .js [data-in] .rv > span { transform: translateY(calc(100% + .5em)); }
+      .js [data-in].in .rv > span { transform: none; transition: transform 1.15s var(--expo) calc(var(--d, 0s) + var(--k, 0) * .07s); }
+      .js [data-in] .fx { opacity: 0; transform: translateY(calc(var(--u) * 14)); }
+      .js [data-in].in .fx { opacity: 1; transform: none; transition: opacity .9s ease calc(var(--d, 0s) + var(--k, 0) * .07s), transform 1.1s var(--expo) calc(var(--d, 0s) + var(--k, 0) * .07s); }
+      .js [data-in] .ph, .js .ph[data-in] { clip-path: inset(100% 0 0 0); }
+      .js [data-in].in .ph, .js .ph[data-in].in { clip-path: inset(0); transition: clip-path 1.4s var(--expo) calc(var(--d, 0s) + var(--k, 0) * .07s); }
+      .js [data-in] .ph img, .js .ph[data-in] img { scale: 1.14; }
+      .js [data-in].in .ph img, .js .ph[data-in].in img { scale: 1; transition: scale 1.9s var(--expo) calc(var(--d, 0s) + var(--k, 0) * .07s); }
+      .js .s3[data-in] { border-top-color: transparent; background: linear-gradient(var(--line), var(--line)) 0 0 / 0 1px no-repeat; }
+      .js .s3[data-in].in { background-size: 100% 1px; transition: background-size 1.3s var(--expo); }
+    }
+
+    .foot { position: relative; z-index: 9; background: var(--white); color: var(--white); }
+    .f-stage {
+      position: relative; overflow: hidden;
+      min-height: 100svh;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: calc(var(--u) * 18) var(--pad) calc(var(--u) * 24 + 84px);
+    }
+    .f-ph { position: absolute; inset: 0; overflow: hidden; background: var(--dark); }
+    .f-ph img, .f-ph video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+    .f-ph video { position: absolute; inset: 0; opacity: 0; }
+    .f-ph video.on { opacity: 1; }
+    .f-ph::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(20, 20, 20, .7), rgba(20, 20, 20, .42) 24%, rgba(20, 20, 20, .12) 46%, rgba(20, 20, 20, .16) 64%, rgba(20, 20, 20, .72));
+    }
+    .f-top, .f-row, .f-tx { position: relative; z-index: 1; }
+    .f-row { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; column-gap: calc(var(--u) * 34); }
+    .f-it { display: inline-flex; align-items: baseline; gap: calc(var(--u) * 12); }
+    .f-k { display: inline-block; overflow: hidden; font-size: calc(var(--u) * 15); font-weight: 600; line-height: 1.3; color: #b4b4b1; white-space: nowrap; }
+    .f-k > span { display: block; }
+    .f-w { font-size: calc(var(--u) * 44); font-weight: 700; letter-spacing: -.045em; line-height: 1.14; white-space: nowrap; }
+    .f-w.roll { display: inline-block; vertical-align: baseline; }
+    span.f-w { display: inline-block; overflow: hidden; }
+    span.f-w > span { display: block; }
+    .f-tx {
+      width: min(100%, calc(var(--u) * 520)); margin: calc(var(--u) * 22) auto 0;
+      font-family: Editorial, Georgia, serif; font-size: calc(var(--u) * 20); line-height: 1.22; color: var(--white);
+      text-align: center; text-wrap: balance;
+    }
+    .f-tx .sub { color: #b4b4b1; }
+    .f-tx > span { display: block; }
+
+    @media (min-width: 901px) { .f-top { position: static; } .f-tx { position: absolute; left: 50%; top: 50%; translate: -50% -50%; margin: 0; } }
+
+    .f-grid {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: repeat(3, auto auto); justify-content: center; align-items: baseline;
+      column-gap: calc(var(--u) * 12); row-gap: 0;
+    }
+    .f-grid .f-k { justify-self: end; }
+    .f-grid .f-w { justify-self: start; margin-right: calc(var(--u) * 34); }
+    .f-grid .f-w:nth-child(6n) { margin-right: 0; }
+
+    @media (max-width: 900px) {
+      .f-stage { padding: calc(var(--head) + 8px) var(--pad) 104px; gap: 40px; }
+      .f-ph::after { background: linear-gradient(180deg, rgba(20, 20, 20, .66), rgba(20, 20, 20, .5) 44%, rgba(20, 20, 20, .3) 62%, rgba(20, 20, 20, .74)); }
+      .f-row { flex-direction: column; align-items: center; row-gap: 2px; }
+      .f-w { font-size: 34px; }
+      .f-k { font-size: 15px; }
+      .f-tx { font-size: 18px; margin-top: 20px; text-align: center; }
+      .f-grid { grid-template-columns: auto auto; column-gap: 10px; }
+      .f-grid .f-w { margin-right: 0; font-size: 26px; }
+    }
+
+    @media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+      .foot { --u: max(clamp(.7px, min(100vw / 1440, 100svh / 900), 3px), 100vw / 1600); --pad: calc(var(--u) * 24); --head: calc(var(--u) * 136); }
+      .f-stage { height: 100svh; min-height: 0; }
+      .f-ph img, .f-ph video { position: absolute; left: 0; top: -12%; height: 124%; translate: 0 calc(var(--py, 0) * 1px); }
+    }
+
+    @media (max-width: 900px) {
+      :root { --u: clamp(.62px, 100vw / 640, 1px); --pad: 18px; --head: 64px; }
+      .top { align-items: center; height: var(--head); padding-top: 0; font-size: 20px; }
+      .nav, .soc, .adr { display: none; }
+      .logo { grid-column: 1 / 7; font-size: 24px; }
+      .menu-btn { display: block; grid-column: 10 / 13; justify-self: end; }
+      .lbl { font-size: 13px; }
+
+      .s1 { padding-top: calc(var(--head) + 18px); }
+      .s1-row { grid-template-columns: 1fr auto; row-gap: 6px; align-items: start; font-size: 17px; }
+      .s1-row h1 { grid-column: 1; font-size: 30px; }
+      .s1-yr, .s1-ad, .s1-go { grid-column: 1; justify-self: start; }
+      .s1-ph { grid-column: 2; grid-row: 1 / 5; width: 96px; }
+      .s1-st { margin-top: 40px; font-size: 9.6vw; line-height: 1; }
+      .s2 { margin-top: 48px; grid-template-columns: 1fr 1fr; row-gap: 14px; }
+      .s2-big { grid-column: 1 / 3; grid-row: 1; }
+      .s2-sq { grid-column: 1; grid-row: 2; width: 100%; margin: 0; }
+      .s2-cap { grid-column: 2; grid-row: 2; align-self: end; }
+      .s3 { margin-top: 56px; grid-template-columns: 1fr 1fr; row-gap: 18px; }
+      .s3 > div { grid-column: span 1; grid-template-columns: 1fr; row-gap: 3px; }
+      .s3 dd { font-size: 16px; }
+      .s4 { margin-top: 96px; }
+      .s4-st { font-size: 8.4vw; max-width: none; }
+      .s4-tx p { grid-column: 1 / -1; }
+      .s4-tx p, .s4-tx p .rv:first-child { text-indent: 30%; }
+      .tx21 { font-size: 20px; }
+      .s4-ph { margin-top: 40px; row-gap: 12px; }
+      .s4-a, .s4-b { grid-column: 1 / -1; }
+      .s5 { margin-top: 96px; padding-bottom: 96px; row-gap: 64px; }
+      .at, .at1, .at2, .at3, .at4 { grid-column: 1 / -1; grid-template-columns: 1fr; margin-top: 0; row-gap: 16px; }
+      .at figure, .at .tx { grid-column: 1 / -1 !important; }
+      .at h3 { font-size: 34px; }
+    }
+  </style>
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="../" aria-label="Sequential, home"><svg class="logo-s" viewBox="0 0 32.855 48" aria-hidden="true" focusable="false"><path d="M16.997 0L19.918 2.920L2.920 19.918L0 16.997ZM16.997 0L21.214 4.216L18.293 7.137L14.077 2.920ZM21.214 4.216L29.697 12.700A12.270 12.270 0 0 1 10.721 14.709L13.641 11.789A8.140 8.140 0 0 0 23.942 12.785L18.293 7.137ZM9.425 7.572L32.855 31.003L29.935 33.923L6.505 10.493ZM15.858 48L12.938 45.080L29.935 28.082L32.855 31.003ZM15.858 48L11.642 43.784L14.562 40.863L18.779 45.080ZM11.642 43.784L3.158 35.300A12.270 12.270 0 0 1 22.134 33.291L19.214 36.211A8.140 8.140 0 0 0 8.913 35.215L14.562 40.863ZM23.430 40.428L0 16.997L2.920 14.077L26.351 37.507Z"/></svg><span class="logo-w" aria-hidden="true">Sequential<sup>®</sup></span></a>
+    <nav class="nav" aria-label="Main">
+      <a class="roll dim" href="../" data-t="Home"><span>Home</span></a>
+      <a class="roll dim" href="../projects/" data-t="Projects"><span>Projects<sup>12</sup></span></a>
+      <a class="roll cur" href="./" aria-current="page" data-t="Studio"><span>Studio</span></a>
+      <a class="roll dim" href="../press/" data-t="Press"><span>Press</span></a>
+    </nav>
+    <div class="soc">
+      <a class="roll" href="https://helloprokhorov.com/work/sequential/" data-demo="Instagram" data-t="Instagram"><span>Instagram</span></a>
+      <a class="roll" href="https://helloprokhorov.com/work/sequential/" data-demo="Pinterest" data-t="Pinterest"><span>Pinterest</span></a>
+      <span class="lang">EN <b>/ IT</b></span>
+    </div>
+    <dl class="adr">
+      <dt>A:</dt><dd>Via Solari 28,<br>20144 Milan</dd>
+      <dt>E:</dt><dd><a class="roll" href="https://helloprokhorov.com/work/sequential/" data-demo="Email" data-t="studio@sequential.it"><span>studio@sequential.it</span></a></dd>
+      <dd class="go-brief"><a class="roll" href="../contact/" data-t="Start a project ↗"><span>Start a project ↗</span></a></dd>
+    </dl>
+    <button class="roll menu-btn" type="button" aria-expanded="false" aria-controls="mnu" data-t="Menu"><span>Menu</span></button>
+  </header>
+
+  <div class="mnu" id="mnu" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="mnu-in">
+      <a class="mnu-sign" href="../" aria-label="Sequential, home"><svg class="logo-s" viewBox="0 0 32.855 48" aria-hidden="true" focusable="false"><path d="M16.997 0L19.918 2.920L2.920 19.918L0 16.997ZM16.997 0L21.214 4.216L18.293 7.137L14.077 2.920ZM21.214 4.216L29.697 12.700A12.270 12.270 0 0 1 10.721 14.709L13.641 11.789A8.140 8.140 0 0 0 23.942 12.785L18.293 7.137ZM9.425 7.572L32.855 31.003L29.935 33.923L6.505 10.493ZM15.858 48L12.938 45.080L29.935 28.082L32.855 31.003ZM15.858 48L11.642 43.784L14.562 40.863L18.779 45.080ZM11.642 43.784L3.158 35.300A12.270 12.270 0 0 1 22.134 33.291L19.214 36.211A8.140 8.140 0 0 0 8.913 35.215L14.562 40.863ZM23.430 40.428L0 16.997L2.920 14.077L26.351 37.507Z"/></svg></a>
+      <button class="mnu-close roll" type="button" aria-label="Close menu" data-t="Close"><span>Close</span></button>
+      <p class="mnu-c tl lbl" style="--i:1"><a class="roll" href="https://helloprokhorov.com/work/sequential/" data-demo="Instagram" data-t="Instagram"><span>Instagram</span></a><a class="roll" href="https://helloprokhorov.com/work/sequential/" data-demo="Pinterest" data-t="Pinterest"><span>Pinterest</span></a></p>
+      <nav aria-label="Menu">
+        <ul class="mnu-list">
+          <li style="--k:1; --c:6; --cm:3"><a href="../"><span>Home</span></a><i class="sq" aria-hidden="true"></i></li>
+          <li data-p="1" style="--k:2; --c:4; --cm:1"><a href="../projects/"><span>Projects<sup>12</sup></span></a><i class="sq" aria-hidden="true"></i></li>
+          <li class="on" data-p="2" style="--k:3; --c:5; --cm:2"><a href="./" aria-current="page"><span>Studio</span></a><i class="sq" aria-hidden="true"></i></li>
+          <li data-p="3" style="--k:4; --c:6; --cm:3"><a href="../press/"><span>Press</span></a><i class="sq" aria-hidden="true"></i></li>
+          <li style="--k:5; --c:4; --cm:1"><a href="../contact/"><span>Contact</span></a><i class="sq" aria-hidden="true"></i></li>
+        </ul>
+      </nav>
+      <figure class="mnu-ph p1" style="--k:1" aria-hidden="true"><span class="im"><img src="../img/mnu-1.jpg" alt="" width="720" height="590" decoding="async"></span><figcaption class="lbl">(C1)</figcaption></figure>
+      <figure class="mnu-ph p2" style="--k:2" aria-hidden="true"><span class="im"><img src="../img/mnu-2.jpg" alt="" width="720" height="590" decoding="async"></span><figcaption class="lbl">(C2)</figcaption></figure>
+      <figure class="mnu-ph p3" style="--k:3" aria-hidden="true"><span class="im"><img src="../img/mnu-3.jpg" alt="" width="720" height="590" decoding="async"></span><figcaption class="lbl">(C3)</figcaption></figure>
+      <p class="mnu-c bl lbl" style="--i:2"><span>Sequential®</span><span class="k">Milan, since 2011</span></p>
+      <p class="mnu-c br lbl" style="--i:3"><a class="roll" href="https://helloprokhorov.com/work/sequential/" data-demo="Email" data-t="studio@sequential.it"><span>studio@sequential.it</span></a><span class="k">Via Solari 28, 20144 Milan</span></p>
+    </div>
+  </div>
+
+  <main class="st" id="st" aria-label="Studio">
+    <section class="s1" data-in data-intro aria-labelledby="st-h">
+      <div class="g12 s1-row">
+        <h1 id="st-h"><span class="rv" style="--k:0"><span>Studio</span></span></h1>
+        <p class="s1-yr fx" style="--k:1; margin:0">Founded 2011</p>
+        <figure class="ph s1-ph" style="--k:1.5"><img src="../img/st/st-attic.jpg" alt="The studio's roof beams" decoding="async"></figure>
+        <p class="s1-ad fx" style="--k:2; margin:0">Via Solari 28,<br>20144 Milan</p>
+        <a class="s1-go fx" style="--k:2.5" href="../contact/">Start a project ↗</a>
+      </div>
+      <p class="s1-st ed" data-lines data-k0="3">We are fourteen architects and designers in a former print shop on Via Solari. Since 2011 we have drawn homes and hotels for clients in Milan, on the lakes and abroad.</p>
+    </section>
+
+    <section class="g12 s2" aria-label="The studio">
+      <figure class="ph s2-big px" data-in><img srcset="../img/m/st-room.webp 900w, ../img/st/st-room.jpg 1400w" sizes="(max-width: 767px) 240px, 100vw" src="../img/st/st-room.jpg" alt="The old press room on Via Solari, its tall factory window" loading="lazy" decoding="async"></figure>
+      <figure class="ph s2-sq" data-in style="--d:.25s"><img src="../img/st/st-swatch.jpg" alt="" loading="lazy" decoding="async"></figure>
+      <p class="s2-cap lbl" data-in><span class="rv sub" style="--k:2"><span>(The old press room)</span></span><span class="rv" style="--k:3"><span>Now the drawing table.</span></span></p>
+    </section>
+
+    <dl class="g12 s3 lbl" data-in>
+      <div class="fx" style="--k:1"><dt>Founder</dt><dd>Marta Rinaldi, architect</dd></div>
+      <div class="fx" style="--k:2"><dt>People</dt><dd>14 architects and designers</dd></div>
+      <div class="fx" style="--k:3"><dt>Office</dt><dd>Via Solari 28, 20144 Milan</dd></div>
+      <div class="fx" style="--k:4"><dt>Since</dt><dd>2011</dd></div>
+      <div class="fx" style="--k:5"><dt>Work</dt><dd>Residential, Hospitality</dd></div>
+      <div class="fx" style="--k:6"><dt>Languages</dt><dd>Italian, English, French</dd></div>
+      <div class="fx" style="--k:7"><dt>Places</dt><dd>Milan, Lake Como, Langhe, Paris, Lisbon, Aeolian Islands</dd></div>
+      <div class="fx" style="--k:8"><dt>Press</dt><dd>Soglia, Long Table Review</dd></div>
+    </dl>
+
+    <section class="s4" aria-labelledby="s4-h">
+      <h2 id="s4-h" class="s4-st ed" data-in data-lines>The joinery, bronze, glass and linen in our rooms come from four workshops we have worked with since the first year.</h2>
+      <div class="g12 s4-tx" data-in><p class="tx21" data-lines>We draw each piece to its room: a stair to the height of its steps, a counter to the reach of the barman. The drawings go to the workshop, and the workshop sends a sample back before anything is made. All four are within three hours of Milan by car, so a sample can be on the drawing table the next morning. Marta visits each of them at least twice during a project.</p></div>
+      <div class="g12 s4-ph">
+        <figure class="ph s4-a px" data-in><img srcset="../img/m/st-hands.webp 900w, ../img/st/st-hands.jpg 1200w" sizes="(max-width: 767px) 240px, 100vw" src="../img/st/st-hands.jpg" alt="A joiner's hands with a chisel" loading="lazy" decoding="async"></figure>
+        <figure class="ph s4-b px" data-in style="--d:.15s"><img srcset="../img/m/st-samples.webp 900w, ../img/st/st-samples.jpg 1400w" sizes="(max-width: 767px) 240px, 100vw" src="../img/st/st-samples.jpg" alt="Samples of tiles, paint and fabric on the drawing table" loading="lazy" decoding="async"></figure>
+      </div>
+    </section>
+
+    <section class="g12 s5" aria-label="Ateliers"></section>
+
+  </main>
+
+  <footer class="foot" aria-label="Sequential, Milan">
+    <div class="f-stage">
+      <div class="f-ph" aria-hidden="true"><img src="../img/foot-reel.jpg" alt="" loading="lazy"><video src="../img/foot-reel.mp4" muted loop playsinline preload="none"></video><script>if (matchMedia('(max-width: 767px)').matches) document.currentScript.previousElementSibling.setAttribute('src', '../img/m/foot-reel.mp4')</script></div>
+      <div class="f-top">
+        <nav class="f-row" aria-label="Footer">
+          <span class="f-it"><span class="f-w" style="--i:0"><span>Sequential®</span></span></span>
+          <span class="f-it"><span class="f-k" style="--i:1"><span>Index →</span></span><a class="f-w roll" style="--i:1.4" href="../projects/" data-t="Projects"><span>Projects</span></a></span>
+          <span class="f-it"><span class="f-k" style="--i:2"><span>About →</span></span><a class="f-w roll" style="--i:2.4" href="./" aria-current="page" data-t="Studio"><span>Studio</span></a></span>
+          <span class="f-it"><span class="f-k" style="--i:3"><span>Brief →</span></span><a class="f-w roll" style="--i:3.4" href="../contact/" data-t="Start a project"><span>Start a project</span></a></span>
+        </nav>
+        <p class="f-tx"><span>An interior studio in Milan since 2011. Homes, hotels, restaurants and bars, drawn as one sequence of rooms.</span><span class="sub">© 2026 Sequential®</span></p>
+      </div>
+      <div class="f-grid">
+        <span class="f-k" style="--i:4"><span>Office →</span></span><a class="f-w roll" style="--i:4.4" href="https://helloprokhorov.com/work/sequential/" data-demo="Map" data-t="Via Solari 28"><span>Via Solari 28</span></a>
+        <span class="f-k" style="--i:5"><span>Email →</span></span><a class="f-w roll" style="--i:5.4" href="https://helloprokhorov.com/work/sequential/" data-demo="Email" data-t="studio@sequential.it"><span>studio@sequential.it</span></a>
+        <span class="f-k" style="--i:6"><span>Press →</span></span><a class="f-w roll" style="--i:6.4" href="../press/" data-t="Archive"><span>Archive</span></a>
+        <span class="f-k" style="--i:5"><span>Follow →</span></span><a class="f-w roll" style="--i:5.4" href="https://helloprokhorov.com/work/sequential/" data-demo="Instagram" data-t="Instagram"><span>Instagram</span></a>
+        <span class="f-k" style="--i:6"><span>Pin →</span></span><a class="f-w roll" style="--i:6.4" href="https://helloprokhorov.com/work/sequential/" data-demo="Pinterest" data-t="Pinterest"><span>Pinterest</span></a>
+        <span class="f-k" style="--i:7"><span>Letters →</span></span><a class="f-w roll" style="--i:7.4" href="https://helloprokhorov.com/work/sequential/" data-demo="Newsletter" data-t="Newsletter"><span>Newsletter</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script>
+    (() => {
+      const motion = matchMedia('(prefers-reduced-motion: no-preference)').matches;
+
+      const AT = [
+        { n: 'Bottega Arsieri', c: 'Walnut joinery, Meda', f: 'at-arsieri', alt: 'A joiner planing walnut at the bench',
+          t: 'A family joinery in the furniture town north of Milan. They make our stairs, tables and built-in cupboards.',
+          p: ['serravalle', 'casarho', 'cernobbio', 'belleville', 'varenna', 'monforte', 'alfama', 'salina'] },
+        { n: 'Fonderia Corvani', c: 'Bronze casting, Brescia', f: 'at-corvani', alt: 'Bronze poured from a crucible into sand',
+          t: 'A small foundry that casts our handles and rails in sand moulds and finishes each one by hand.',
+          p: ['casarho', 'spaziolia', 'belleville', 'casailde', 'barnove'] },
+        { n: 'Vetreria Lunati', c: 'Blown glass, Murano', f: 'at-lunati', alt: 'Glass gathered at the mouth of the furnace',
+          t: 'Glassblowers on Murano who make our lamps and mirrors to the size of each room.',
+          p: ['spaziolia', 'viatasso', 'varenna', 'monforte', 'barnove'] },
+        { n: 'Tessitura Carenzi', c: 'Linen, Como', f: 'at-carenzi', alt: 'Linen threads on the loom',
+          t: 'A weaving mill on the lake that weaves our curtain and upholstery linen in colours we pick from its archive.',
+          p: ['serravalle', 'cernobbio', 'viatasso', 'casailde', 'alfama', 'salina'] },
+      ];
+      const NAMES = { serravalle: 'Serravalle', casarho: 'Casa Rho', spaziolia: 'Spazio Lia', cernobbio: 'Cernobbio', viatasso: 'Via Tasso',
+        belleville: 'Belleville', varenna: 'Varenna', casailde: 'Casa Ilde', monforte: 'Monforte', alfama: 'Alfama', barnove: 'Bar Nove', salina: 'Salina' };
+      document.querySelector('.s5').innerHTML = AT.map((a, i) => `
+        <article class="at at${i + 1}" data-in>
+          <figure class="ph px"><img src="../img/st/${a.f}.jpg" alt="${a.alt}" loading="lazy" decoding="async"></figure>
+          <div class="tx">
+            <span class="rv no" style="--k:2"><span>0${i + 1}</span></span>
+            <h3><span class="rv" style="--k:3"><span>${a.n}</span></span></h3>
+            <span class="rv lbl cr" style="--k:4"><span>${a.c}</span></span>
+            <p class="tx21 fx" style="--k:5">${a.t}</p>
+            <p class="lbl in fx" style="--k:6; margin-bottom:0"><span class="k">In:</span> ${a.p.map(s => `<a href="../projects/#${s}">${NAMES[s]}</a>`).join(', ')}</p>
+          </div>
+        </article>`).join('');
+
+      const texts = [...document.querySelectorAll('[data-lines]')].map(el => ({ el, t: el.textContent.trim(), k0: +(el.dataset.k0 || 0), w: 0 }));
+      const split = force => texts.forEach(o => {
+        const w = o.el.clientWidth;
+        if (!force && w === o.w) return;
+        o.w = w;
+        const words = o.t.split(/\s+/);
+        o.el.innerHTML = words.map(x => `<span class="w">${x}</span>`).join(' ');
+        const lines = []; let top = null;
+        o.el.querySelectorAll('.w').forEach(s => { if (s.offsetTop !== top) { lines.push([]); top = s.offsetTop; } lines[lines.length - 1].push(s.textContent); });
+        o.el.innerHTML = lines.map((l, n) => `<span class="rv" style="--k:${o.k0 + n * .8}"><span>${l.join(' ')}</span></span>`).join('');
+        o.el.setAttribute('aria-label', o.t);
+      });
+
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }),
+        { rootMargin: '0px 0px -12% 0px', threshold: 0 });
+
+      const px = [...document.querySelectorAll('.px')];
+      const drift = () => {
+        const H = innerHeight;
+        px.forEach(f => {
+          const r = f.getBoundingClientRect();
+          if (r.bottom < -50 || r.top > H + 50) return;
+          const d = ((r.top + r.height / 2) - H / 2) / (H / 2 + r.height / 2);   // −1 … 1 across the screen
+          f.style.setProperty('--py', (d * -6).toFixed(3) + '%');
+        });
+      };
+
+      const lenis = window.Lenis && motion ? new Lenis({ lerp: .09, wheelMultiplier: 1 }) : null;
+      if (lenis) { const loop = t => { lenis.raf(t); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+      const follow = lenis ? .35 : .12;
+
+      const top = document.querySelector('.top');
+      const wide = matchMedia('(min-width: 901px)');
+      let cNow = 0, lNow = 0, cRaf = 0;
+      const lGoal = () => Math.min(1, Math.max(0, scrollY / (innerHeight * .32)));
+      const cGoal = () => wide.matches ? lGoal() : 0;
+      const toward = (now, g) => { now += (g - now) * follow; return Math.abs(g - now) < .002 ? g : now; };
+      const cTick = () => {
+        const g = cGoal(), lg = lGoal();
+        cNow = toward(cNow, g); lNow = toward(lNow, lg);
+        top.style.setProperty('--c', cNow.toFixed(4));
+        top.style.setProperty('--lc', lNow.toFixed(4));
+        top.classList.toggle('compact', cNow > .985);
+        top.classList.toggle('m-on', cNow > .42);
+        top.classList.toggle('l-compact', lNow > .985);
+        cRaf = cNow === g && lNow === lg ? 0 : requestAnimationFrame(cTick);
+      };
+      const onTop = () => { if (!cRaf) cRaf = requestAnimationFrame(cTick); };
+      addEventListener('scroll', () => { onTop(); drift(); }, { passive: true });
+      wide.addEventListener('change', onTop);
+
+      const mnu = document.getElementById('mnu');
+      const mBtn = top.querySelector('.menu-btn'), mClose = mnu.querySelector('.mnu-close');
+      let mT = 0, mLock = false;
+      const inMenu = e => e.target instanceof Node && mnu.contains(e.target) && mnu.scrollHeight > mnu.clientHeight;
+      const block = e => { if (mLock && !inMenu(e)) e.preventDefault(); };
+      addEventListener('wheel', block, { passive: false });
+      addEventListener('touchmove', block, { passive: false });
+      addEventListener('keydown', e => {
+        if (mLock && [' ', 'PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) e.preventDefault();
+      });
+      const warm = () => mnu.querySelectorAll('img').forEach(i => i.decode().catch(() => {}));
+      addEventListener('load', () => (window.requestIdleCallback || setTimeout)(warm, { timeout: 2500 }), { once: true });
+      const pageParts = [document.querySelector('main'), document.querySelector('.foot'), top];
+      const openMenu = on => {
+        clearTimeout(mT);
+        mnu.classList.remove('ready', 'closing');
+        mnu.classList.toggle('open', on);
+        if (on) mT = setTimeout(() => mnu.classList.add('ready'), 1500);
+        else { mnu.classList.add('closing'); mT = setTimeout(() => mnu.classList.remove('closing'), 1100); }
+        mBtn.setAttribute('aria-expanded', on);
+        mLock = on;
+        if (lenis) on ? lenis.stop() : lenis.start();
+        mnu.inert = !on;
+        pageParts.forEach(el => { el.inert = on; });
+        (on ? mClose : mBtn).focus({ preventScroll: true });
+      };
+      mnu.inert = true;
+      mBtn.addEventListener('click', () => openMenu(true));
+      mClose.addEventListener('click', () => openMenu(false));
+      addEventListener('keydown', e => { if (e.key === 'Escape' && mnu.classList.contains('open')) openMenu(false); });
+
+      const foot = document.querySelector('.foot'), fImg = foot.querySelector('.f-ph');
+      const deskMotion = matchMedia('(min-width: 901px) and (prefers-reduced-motion: no-preference)');
+      const fScroll = () => {
+        if (!deskMotion.matches) { fImg.style.removeProperty('--py'); return; }
+        const t = foot.getBoundingClientRect().top, H = innerHeight;
+        if (t > H || t < -H) return;
+        fImg.style.setProperty('--py', (-Math.min(1, Math.max(0, t / H)) * .12 * H).toFixed(1));
+      };
+      addEventListener('scroll', fScroll, { passive: true });
+      const fFilm = foot.querySelector('.f-ph video');
+      if (fFilm && motion) {
+        const on = () => fFilm.classList.add('on');
+        fFilm.requestVideoFrameCallback ? fFilm.requestVideoFrameCallback(on) : fFilm.addEventListener('playing', () => requestAnimationFrame(() => requestAnimationFrame(on)), { once: true });
+        new IntersectionObserver(([e]) => { if (e.isIntersecting) { fFilm.preload = 'auto'; fFilm.play().catch(() => {}); } else fFilm.pause(); }, { rootMargin: '50% 0px' }).observe(foot);
+      }
+
+      let rT = 0;
+      addEventListener('resize', () => { cancelAnimationFrame(rT); rT = requestAnimationFrame(() => { split(); drift(); }); });
+      const start = () => {
+        split(true); drift(); onTop(); fScroll();
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          document.querySelector('[data-intro]').classList.add('in');
+          document.querySelectorAll('[data-in]:not([data-intro])').forEach(el => io.observe(el));
+        }));
+      };
+      Promise.race([document.fonts.load('400 100px Editorial'), new Promise(r => setTimeout(r, 2500))])
+        .then(() => document.fonts.ready).then(start, start);
+    })();
+  </script>
+  <pk-demo case="https://helloprokhorov.com/work/sequential/"></pk-demo>
+  <script src="../../_shared/demo.js" type="module"></script>
+</body>
+</html>

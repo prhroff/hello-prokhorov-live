@@ -1,11 +1,13 @@
 <!doctype html>
-<!-- a demo address that doesn't exist (GitHub Pages serves this for any miss): the way is to the work. -->
+<!-- a demo address that doesn't exist (GitHub Pages serves this for any miss): the way is to the work.
+     A demo with its own not-found page gets its misses first (23 Dec: /sequential/ → /sequential/404/). -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>Not Found · Prokhorov®</title>
+  <script>if (/^\/sequential\//.test(location.pathname) && !/^\/sequential\/404\//.test(location.pathname)) location.replace('/sequential/404/');</script>
   <meta http-equiv="refresh" content="0; url=https://helloprokhorov.com/work/">
 </head>
 <body>

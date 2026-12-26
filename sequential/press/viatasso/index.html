@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Rooms first seen the day they were finished — Press — Sequential · Live Demo · Prokhorov®</title>
+  <meta name="description" content="A live demo of the Sequential website, designed and built by Prokhorov®.">
+  <link rel="canonical" href="https://helloprokhorov.com/work/sequential/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../_shared/demo.css">
+  <style>
+    @font-face { font-family: "Editorial"; src: url(../../fonts/PPEditorialNew-Regular.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+    @font-face { font-family: "Editorial"; src: url(../../fonts/PPEditorialNew-Italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+
+    :root {
+      --u: clamp(.7px, min(100vw / 1440, 100svh / 900), 3px);
+      --paper: #c6c6c3;
+      --ink: #141414;
+
+      --ink-2: #6e6e6b;
+      --dark: #161616;
+      --white: #f4f4f2;
+      --white-2: #8f8f8c;
+      --mute-h: #8a8a8a;
+      --line: rgba(20, 20, 20, .3);
+      --line-d: rgba(255, 255, 255, .2);
+      --line-q: rgba(244, 244, 242, .16);
+      --q-gap: calc(var(--u) * 72);
+      --pad: calc(var(--u) * 24);
+      --head: calc(var(--u) * 136);
+      --expo: cubic-bezier(.16, 1, .3, 1);
+      --quart: cubic-bezier(.76, 0, .24, 1);
+    }
+    * { box-sizing: border-box; }
+
+    html.lenis, html.lenis body { height: auto; }
+    .lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+    html, body { margin: 0; }
+    body {
+      font-family: Inter, Helvetica, sans-serif;
+      font-weight: 500;
+      color: var(--ink);
+      background: var(--paper);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    .sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+    .lbl {
+      font-size: calc(var(--u) * 15);
+      line-height: 1.2;
+      letter-spacing: -.02em;
+      font-weight: 600;
+    }
+    .lbl.sub { color: var(--ink-2); }
+
+    .top {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 40;
+      color: #fff;
+      mix-blend-mode: difference;
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--pad);
+      align-items: start;
+      padding: calc(var(--u) * 18) var(--pad) 0;
+      font-size: calc(var(--u) * 20);
+      font-weight: 500;
+      line-height: 1.06;
+      letter-spacing: -.025em;
+      pointer-events: none;
+    }
+    .top > * { pointer-events: auto; }
+    .logo {
+      grid-column: 1 / 4;
+      justify-self: start;
+      font-size: calc(var(--u) * 28);
+      font-weight: 700;
+      letter-spacing: -.055em;
+      line-height: .9;
+    }
+
+    .logo, .mnu-logo { display: inline-flex; align-items: center; gap: .26em; }
+    .logo-s { flex: none; display: block; height: 1.72em; width: calc(1.72em * 32.855 / 48); margin-block: -.41em; fill: currentColor; }
+    .logo-w { display: block; white-space: nowrap; }
+
+    .top .logo .logo-w {
+      --lw: clamp(0, calc((var(--lc, 0) - .08) / .55), 1);
+      clip-path: inset(-.7em calc(var(--lw) * (100% + .3em) - .3em) -.3em -.3em);
+      translate: calc(var(--lw) * -.5em) 0;
+      opacity: calc(1 - var(--lw) * .4);
+      filter: blur(calc(var(--lw) * 3px));
+    }
+    .top.l-compact .logo .logo-w { visibility: hidden; }
+    .logo sup { font-size: .42em; font-weight: 600; letter-spacing: 0; margin-left: .08em; vertical-align: .9em; }
+    .nav, .soc { display: flex; flex-direction: column; align-items: flex-start; }
+    .nav { grid-column: 4 / 7; }
+    .soc { grid-column: 7 / 10; }
+
+    .logo, .nav, .soc, .adr { grid-row: 1; }
+    .top .dim, .adr dt { color: var(--mute-h); }
+    .nav sup { font-size: .58em; font-weight: 500; letter-spacing: 0; margin-left: .12em; vertical-align: .6em; }
+    .lang { margin-top: 1.06em; }
+    .lang b { font-weight: 500; color: var(--mute-h); }
+    .adr {
+      grid-column: 10 / 13;
+      margin: 0;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      column-gap: calc(var(--u) * 18);
+      row-gap: calc(var(--u) * 12);
+    }
+    .adr dt, .adr dd { margin: 0; }
+    .adr .go-brief { grid-column: 2; }
+
+    @media (min-width: 901px) {
+      .top .nav > *, .top .soc > *, .top .adr > * {
+        --ci: clamp(0, calc((var(--c, 0) - var(--i, 0) * .07) / .5), 1);
+        clip-path: inset(-.2em -1em calc(var(--ci) * (100% + .4em) - .2em) -1em);
+        translate: 0 calc(var(--ci) * -.7em);
+        opacity: calc(1 - var(--ci) * .4);
+        filter: blur(calc(var(--ci) * 3px));
+      }
+      .top.compact .nav > *, .top.compact .soc > *, .top.compact .adr > * { visibility: hidden; pointer-events: none; }
+      .top .menu-btn {
+        --m: clamp(0, calc((var(--c, 0) - .42) / .5), 1);
+        display: block; grid-column: 12 / 13; grid-row: 1; justify-self: end;
+        clip-path: inset(calc((1 - var(--m)) * 100%) -1em -.2em -1em);
+        translate: 0 calc((1 - var(--m)) * .9em);
+        visibility: hidden;
+      }
+      .top.m-on .menu-btn { visibility: visible; }
+    }
+    button.menu-btn { appearance: none; background: none; border: 0; padding: 0; margin: 0; font: inherit; letter-spacing: inherit; color: inherit; cursor: pointer; }
+    button.menu-btn:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
+
+    .mnu {
+      position: fixed; inset: 0;
+      z-index: 60;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      background: var(--white);
+      color: var(--ink);
+      visibility: hidden;
+    }
+    .mnu.open, .mnu.closing { visibility: visible; }
+    .mnu-in {
+      position: relative;
+      min-height: 100%;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: calc(var(--u) * 96) var(--pad) calc(var(--u) * 96);
+    }
+    .mnu-sign { position: absolute; top: calc(var(--u) * 14); left: var(--pad); height: calc(var(--u) * 34); color: inherit; }
+    .mnu-sign svg { height: 100%; width: auto; fill: currentColor; display: block; }
+    .mnu .mnu-close {
+      all: unset; cursor: pointer; display: block; overflow: hidden;
+      position: absolute; top: calc(var(--u) * 14); right: var(--pad);
+      font-size: calc(var(--u) * 20); font-weight: 500; line-height: 1.25; letter-spacing: -.02em;
+    }
+    .mnu-close:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
+    .mnu .roll::after { color: var(--ink); }
+
+    .mnu-c { position: absolute; margin: 0; display: flex; flex-direction: column; align-items: flex-start; text-transform: uppercase; letter-spacing: 0; }
+    .mnu-c .k { color: var(--ink-2); }
+    .mnu-c.tl { top: calc(var(--u) * 74); left: var(--pad); }
+    .mnu-c.bl { bottom: calc(var(--u) * 28); left: var(--pad); }
+    .mnu-c.br { bottom: calc(var(--u) * 28); right: var(--pad); align-items: flex-end; text-transform: none; }
+
+    .mnu-list {
+      position: relative; z-index: 1;
+      list-style: none; margin: 0; padding: 0;
+      display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--pad);
+      font-family: Editorial, Georgia, serif; font-size: calc(var(--u) * 128); font-weight: 400;
+      line-height: .84; letter-spacing: -.015em; text-transform: uppercase;
+    }
+    .mnu-list li { grid-column: var(--c) / -1; justify-self: start; display: flex; align-items: center; gap: .12em; }
+    .mnu-list a { position: relative; display: block; white-space: nowrap; padding: .1em 0 .04em; clip-path: inset(-.1em -.6em -.1em -.1em); }
+    .mnu-list a > span { display: inline-block; }
+    .mnu-list sup { font-family: Inter, Helvetica, sans-serif; font-size: calc(var(--u) * 15); font-weight: 600; letter-spacing: -.02em; vertical-align: calc(var(--u) * 78); margin-left: .25em; color: var(--ink-2); text-transform: none; }
+    .mnu-list .sq { display: block; width: calc(var(--u) * 26); height: calc(var(--u) * 10); background: linear-gradient(90deg, currentColor 0 38%, transparent 38% 62%, currentColor 62%); }
+    .mnu-list .sq { clip-path: inset(0 100% 0 0); }
+    .mnu-list li.on .sq { clip-path: inset(0); }
+
+    .mnu-ph { position: absolute; margin: 0; width: calc(var(--u) * 212); }
+    .mnu-ph .im { position: relative; display: block; aspect-ratio: 1.22; overflow: hidden; background: #b9b9b6; }
+    .mnu-ph img { width: 100%; height: 100%; object-fit: cover; }
+    .mnu-ph figcaption { position: absolute; top: 50%; right: calc(100% + var(--u) * 12); translate: 0 -50%; text-transform: uppercase; letter-spacing: 0; }
+    .mnu-ph.p1 { left: 11%; top: 27%; }
+    .mnu-ph.p2 { right: var(--pad); top: 36%; }
+    .mnu-ph.p3 { left: 71%; top: 73%; }
+    .mnu-ph { transition: opacity .6s var(--expo); }
+
+    .mnu.ready .mnu-list a { transition: color .6s var(--expo); }
+    .mnu.ready .mnu-list:has(a:hover) a { color: var(--ink-2); }
+    .mnu.ready .mnu-list:has(a:hover) li:has(a:hover) a { color: var(--ink); }
+    .mnu.ready .mnu-in:has(li[data-p] a:hover) .mnu-ph { opacity: .28; }
+    .mnu.ready .mnu-in:has(li[data-p="1"] a:hover) .mnu-ph.p1,
+    .mnu.ready .mnu-in:has(li[data-p="2"] a:hover) .mnu-ph.p2,
+    .mnu.ready .mnu-in:has(li[data-p="3"] a:hover) .mnu-ph.p3 { opacity: 1; }
+    .mnu.ready.open .mnu-list li .sq { transition: clip-path .55s var(--expo); }
+    .mnu.ready .mnu-list:has(a:hover) li:not(:has(a:hover)) .sq { clip-path: inset(0 100% 0 0); }
+    .mnu.ready .mnu-list li:has(a:hover) .sq { clip-path: inset(0); transition: clip-path .7s var(--expo) .1s; }
+
+    @media (prefers-reduced-motion: no-preference) {
+
+      .mnu { clip-path: inset(0 0 100% 0); }
+      .mnu.open { clip-path: inset(0); transition: clip-path .9s var(--quart); }
+      .mnu.closing { clip-path: inset(0 0 100% 0); transition: clip-path .75s var(--quart) .28s; }
+      .mnu-list a > span { will-change: transform; backface-visibility: hidden; }
+
+      .mnu .mnu-list a > span { transform: translateY(110%); }
+      .mnu .mnu-list li.on .sq { clip-path: inset(0 100% 0 0); }
+      .mnu .mnu-ph .im { clip-path: inset(100% 0 0 0); }
+      .mnu .mnu-ph img { scale: 1.12; }
+      .mnu :is(.mnu-c, .mnu-sign, .mnu-close, .mnu-ph figcaption) { opacity: 0; }
+
+      .mnu.open :is(.mnu-c, .mnu-sign, .mnu-close) { opacity: 1; transition: opacity .8s ease calc(.45s + var(--i, 0) * .06s); }
+      .mnu.open .mnu-list a > span { transform: none; transition: transform 1.2s var(--expo) calc(.36s + var(--k, 0) * .07s); }
+      .mnu.open .mnu-list li.on .sq { clip-path: inset(0); transition: clip-path .8s var(--expo) 1.05s; }
+      .mnu.open .mnu-ph .im { clip-path: inset(0); transition: clip-path 1.2s var(--expo) calc(.55s + var(--k, 0) * .09s); }
+      .mnu.open .mnu-ph img { scale: 1; transition: scale 1.6s var(--expo) calc(.55s + var(--k, 0) * .09s); }
+      .mnu.open .mnu-ph figcaption { opacity: 1; transition: opacity .8s ease calc(.8s + var(--k, 0) * .09s); }
+
+      .mnu.closing .mnu-list a > span { transform: translateY(-110%); transition: transform .55s var(--quart) calc(var(--k, 0) * .035s); }
+      .mnu.closing .mnu-list li .sq { clip-path: inset(0 100% 0 0); transition: clip-path .4s var(--quart); }
+      .mnu.closing .mnu-ph .im { clip-path: inset(0 0 100% 0); transition: clip-path .5s var(--quart); }
+      .mnu.closing :is(.mnu-c, .mnu-sign, .mnu-close, .mnu-ph figcaption) { opacity: 0; transition: opacity .3s ease; }
+    }
+    @media (prefers-reduced-motion: reduce) { .mnu, .mnu.open { transition: none; } }
+    @media (max-width: 900px) {
+      .mnu-in { padding: calc(var(--head) + 8px) var(--pad) 104px; justify-content: flex-start; }
+      .mnu-close { top: calc((var(--head) - 1.05em) / 2); font-size: 20px; }
+      .mnu-sign { top: calc((var(--head) - 30px) / 2); height: 30px; }
+      .mnu-in > nav { margin: auto 0; padding: 24px 0 8px; }
+      .mnu-list { font-size: 16.5vw; }
+      .mnu-list li { grid-column: var(--cm, 1) / -1; }
+      .mnu-list sup { font-size: 13px; vertical-align: 10vw; }
+      .mnu-ph { display: none; }
+      .mnu-c { position: static; font-size: 15px; }
+      .mnu-c.tl { order: 2; flex-direction: row; gap: 18px; margin-top: 40px; }
+      .mnu-c.bl { order: 3; margin-top: 18px; }
+      .mnu-c.br { order: 4; align-items: flex-start; margin-top: 18px; }
+    }
+
+    .roll {
+      position: relative;
+      display: block;
+      overflow: hidden;
+      transition: color .5s var(--expo);
+    }
+    .roll span { display: block; transition: transform .7s var(--expo); }
+    .roll::after {
+      content: attr(data-t);
+      position: absolute; left: 0; top: 100%;
+      color: #fff;
+      transition: transform .7s var(--expo);
+    }
+    .roll:hover span, .roll:hover::after, .roll:focus-visible span, .roll:focus-visible::after { transform: translateY(-100%); }
+    .menu-btn { display: none; }
+
+    .top .cur { color: #fff; }
+
+    body { background: var(--white); }
+
+    @media (min-width: 901px) {
+      .top, .pr {
+        --u: max(clamp(.7px, min(100vw / 1440, 100svh / 900), 3px), 100vw / 1600);
+        --pad: calc(var(--u) * 24);
+        --head: calc(var(--u) * 136);
+      }
+    }
+    .pr { padding: 0 var(--pad); }
+    .g12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--pad); }
+    .ed { font-family: Editorial, Georgia, serif; font-weight: 400; }
+    .tx21 { font-family: Editorial, Georgia, serif; font-size: calc(var(--u) * 21); line-height: 1.06; letter-spacing: -.005em; text-wrap: pretty; margin: 0; }
+    .ul { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .5s var(--expo); }
+    a:hover .ul, a:focus-visible .ul, a.ul:hover, a.ul:focus-visible { background-size: 100% 1px; }
+
+    .a1 { padding-top: calc(var(--head) + var(--u) * 48); grid-template-rows: auto 1fr auto auto; row-gap: 0; }
+    .a1-lb { grid-row: 1; margin: 0; font-size: calc(var(--u) * 12); font-weight: 600; line-height: 1.08; letter-spacing: -.01em; }
+    .a1-lb span, .a1-lb a { display: block; width: fit-content; }
+    .a1-a { grid-column: 1 / 4; }
+    .a1-b { grid-column: 5 / 8; }
+    .a1-h { grid-column: 5 / 10; grid-row: 2; align-self: end; margin: calc(var(--u) * 40) 0 0; font-family: Editorial, Georgia, serif; font-size: calc(var(--u) * 66); font-weight: 400; line-height: .94; letter-spacing: -.03em; text-wrap: balance; }
+    .a1-sd { grid-column: 5 / 9; grid-row: 3; margin: calc(var(--u) * 24) 0 0; font-size: calc(var(--u) * 15); line-height: 1.24; letter-spacing: -.015em; color: var(--ink-2); }
+    .a1 .cv { grid-column: 10 / 13; grid-row: 1 / 4; }
+
+    @media (min-width: 901px) { .a1 .cv { justify-self: end; width: min(100%, (100svh - var(--head) - var(--u) * 96) * .75); } .a1-cap { justify-self: end; width: min(100%, (100svh - var(--head) - var(--u) * 96) * .75); } }
+    .a1-cap { grid-column: 10 / 13; grid-row: 4; margin: calc(var(--u) * 10) 0 0; color: var(--ink-2); font-size: calc(var(--u) * 12); }
+
+    .q { margin-top: calc(var(--u) * 200); align-items: start; }
+    .q-mk { grid-column: 1 / 2; grid-row: 1; margin: 0; font-family: Editorial, Georgia, serif; font-size: calc(var(--u) * 96); line-height: .7; }
+    .q-t { grid-row: 1; margin: 0; font-size: calc(var(--u) * 46); line-height: 1; letter-spacing: -.03em; --in: calc((100% - (var(--n) - 1) * var(--pad)) / var(--n) * var(--ind) + var(--ind) * var(--pad)); text-indent: var(--in); }
+    .q-t .rv { text-indent: 0; }
+    .q-t .rv:first-child { text-indent: var(--in); }
+    .q-w { grid-row: 2; margin: calc(var(--u) * 20) 0 0; }
+
+    .tb { margin-top: calc(var(--u) * 140); grid-template-rows: auto 1fr; }
+    .tb-n { grid-column: 1 / 3; grid-row: 1; margin: 0; }
+    .tb-m { grid-row: 1; margin: 0; justify-self: end; text-align: right; font-size: calc(var(--u) * 12); font-weight: 600; line-height: 1.12; letter-spacing: -.01em; }
+    .tb-m span { display: block; }
+    .tb-m span:last-child { color: var(--ink-2); }
+    .tb-ph { grid-row: 1; }
+    .tb-tx { grid-row: 2; margin-top: calc(var(--u) * 16); max-width: calc(var(--u) * 470); }
+    .tb-tx p { margin: 0; font-size: calc(var(--u) * 15); line-height: 1.26; letter-spacing: -.015em; text-wrap: pretty; }
+    .tb-tx p + p { text-indent: 2em; }
+    .tb-go { grid-column: 1 / 4; grid-row: 2; align-self: end; margin: 0; }
+    .tb-go a { background-size: 100% 1px; }
+    .tb-go a:hover, .tb-go a:focus-visible { background-size: 0 1px; background-position: 100% 100%; }
+
+    .cv { position: relative; overflow: hidden; aspect-ratio: 3 / 4; margin: 0; background: #e2e2df; }
+    .cv-im { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+    .s3 { margin: calc(var(--u) * 200) calc(var(--pad) * -1) 0; }
+    .g-hd { align-items: end; padding: 0 var(--pad) calc(var(--u) * 14); }
+    .grp + .grp .g-hd { padding-top: calc(var(--u) * 150); }
+    .g-hd p { grid-column: 1 / 6; margin: 0 0 calc(var(--u) * 6); font-size: calc(var(--u) * 20); font-weight: 500; letter-spacing: -.025em; line-height: 1.1; }
+    .g-hd h2 { grid-column: 6 / 13; justify-self: end; margin: 0; font-size: calc(var(--u) * 64); font-weight: 500; line-height: .9; letter-spacing: -.045em; }
+    .grp.old .g-hd { color: var(--ink-2); }
+    .s3 ol { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+    .s3 li { border-top: 1px solid var(--line); }
+    .row { padding: 0 var(--pad); align-items: stretch; transition: color .5s var(--expo); }
+    .row > * { padding: calc(var(--u) * 20) 0 calc(var(--u) * 20); }
+    .row .th { grid-column: 1 / 3; }
+    .row .th .ph { display: block; width: calc(var(--u) * 104); aspect-ratio: 1; }
+    .row .dt, .row .t { font-size: calc(var(--u) * 26); font-weight: 500; line-height: 1.06; letter-spacing: -.035em; }
+    .row .dt { grid-column: 3 / 5; justify-self: end; text-align: right; padding-right: calc(var(--u) * 4); }
+    .row .dt span { display: block; }
+    .row .dt .yr { color: var(--ink-2); }
+    .row .tx { grid-column: 5 / 9; position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: calc(var(--u) * 18); margin-left: calc(var(--pad) * -.5); padding-left: calc(var(--pad) * .5); }
+    .row .tx::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--line); transform-origin: 50% 0; }
+    .row .t { margin: 0; max-width: 12em; }
+    .tags { display: flex; gap: calc(var(--u) * 4); }
+    .tags span { border: 1px solid currentColor; border-radius: calc(var(--u) * 2); padding: calc(var(--u) * 1) calc(var(--u) * 5) calc(var(--u) * 2); font-size: calc(var(--u) * 11); font-weight: 600; line-height: 1.2; letter-spacing: -.01em; }
+    .row .ds { grid-column: 9 / 13; display: flex; flex-direction: column; justify-content: space-between; gap: calc(var(--u) * 18); }
+    .row .ds .d { display: block; margin: 0; max-width: 24em; font-size: calc(var(--u) * 15); font-weight: 500; line-height: 1.24; letter-spacing: -.015em; }
+    .row .src { display: flex; justify-content: space-between; gap: var(--pad); font-size: calc(var(--u) * 12); font-weight: 600; letter-spacing: -.01em; }
+    .row .src .ar { display: inline-block; margin-left: .3em; transition: translate .5s var(--expo); }
+    a.row:hover .src .ar, a.row:focus-visible .src .ar { translate: .3em 0; }
+    @media (hover: hover) {
+      .s3:has(.row:hover) .row:not(:hover) { color: #b4b4b1; }
+      .s3:has(.row:hover) .row:not(:hover) .dt .yr { color: #cfcfcc; }
+    }
+    .art .s3 { padding-bottom: calc(var(--u) * 200); }
+
+    .ph { margin: 0; overflow: hidden; position: relative; background: #e2e2df; }
+    .ph img { position: absolute; left: 0; top: -7%; width: 100%; height: 114%; object-fit: cover; translate: 0 var(--py, 0); }
+
+    .rv { display: block; clip-path: inset(-.1em -.4em -.22em -.2em); }
+    .rv > span { display: block; }
+    @media (prefers-reduced-motion: no-preference) {
+      .js [data-in] .rv > span { transform: translateY(calc(100% + .5em)); }
+      .js [data-in].in .rv > span { transform: none; transition: transform 1.15s var(--expo) calc(var(--d, 0s) + var(--k, 0) * .07s); }
+      .js [data-in] .fx { opacity: 0; transform: translateY(calc(var(--u) * 14)); }
+      .js [data-in].in .fx { opacity: 1; transform: none; transition: opacity .9s ease calc(var(--d, 0s) + var(--k, 0) * .07s), transform 1.1s var(--expo) calc(var(--d, 0s) + var(--k, 0) * .07s); }
+      .js [data-in] .ph, .js .ph[data-in] { clip-path: inset(100% 0 0 0); }
+      .js [data-in].in .ph, .js .ph[data-in].in { clip-path: inset(0); transition: clip-path 1.4s var(--expo) calc(var(--d, 0s) + var(--k, 0) * .07s); }
+      .js [data-in] .ph img, .js .ph[data-in] img { scale: 1.14; }
+      .js [data-in].in .ph img, .js .ph[data-in].in img { scale: 1; transition: scale 1.9s var(--expo) calc(var(--d, 0s) + var(--k, 0) * .07s); }
+
+      .js .s3 li[data-in] { border-top-color: transparent; background: linear-gradient(var(--line), var(--line)) 0 0 / 0 1px no-repeat; }
+      .js .s3 li[data-in].in { background-size: 100% 1px; transition: background-size 1.2s var(--expo); }
+      .js .s3 li[data-in] .tx::before { transform: scaleY(0); }
+      .js .s3 li[data-in].in .tx::before { transform: none; transition: transform 1s var(--expo) .25s; }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .js [data-in] .cv { clip-path: inset(100% 0 0 0); }
+      .js [data-in].in .cv { clip-path: inset(0); transition: clip-path 1.5s var(--expo) .3s; }
+      .js [data-in] .cv-im { scale: 1.12; }
+      .js [data-in].in .cv-im { scale: 1; transition: scale 2s var(--expo) .3s; }
+    }
+
+    .foot { position: relative; z-index: 9; background: var(--white); color: var(--white); }
+    .f-stage {
+      position: relative; overflow: hidden;
+      min-height: 100svh;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: calc(var(--u) * 18) var(--pad) calc(var(--u) * 24 + 84px);
+    }
+    .f-ph { position: absolute; inset: 0; overflow: hidden; background: var(--dark); }
+    .f-ph img, .f-ph video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+    .f-ph video { position: absolute; inset: 0; opacity: 0; }
+    .f-ph video.on { opacity: 1; }
+    .f-ph::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(20, 20, 20, .7), rgba(20, 20, 20, .42) 24%, rgba(20, 20, 20, .12) 46%, rgba(20, 20, 20, .16) 64%, rgba(20, 20, 20, .72));
+    }
+    .f-top, .f-row, .f-tx { position: relative; z-index: 1; }
+    .f-row { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; column-gap: calc(var(--u) * 34); }
+    .f-it { display: inline-flex; align-items: baseline; gap: calc(var(--u) * 12); }
+    .f-k { display: inline-block; overflow: hidden; font-size: calc(var(--u) * 15); font-weight: 600; line-height: 1.3; color: #b4b4b1; white-space: nowrap; }
+    .f-k > span { display: block; }
+    .f-w { font-size: calc(var(--u) * 44); font-weight: 700; letter-spacing: -.045em; line-height: 1.14; white-space: nowrap; }
+    .f-w.roll { display: inline-block; vertical-align: baseline; }
+    span.f-w { display: inline-block; overflow: hidden; }
+    span.f-w > span { display: block; }
+    .f-tx {
+      width: min(100%, calc(var(--u) * 520)); margin: calc(var(--u) * 22) auto 0;
+      font-family: Editorial, Georgia, serif; font-size: calc(var(--u) * 20); line-height: 1.22; color: var(--white);
+      text-align: center; text-wrap: balance;
+    }
+    .f-tx .sub { color: #b4b4b1; }
+    .f-tx > span { display: block; }
+
+    @media (min-width: 901px) { .f-top { position: static; } .f-tx { position: absolute; left: 50%; top: 50%; translate: -50% -50%; margin: 0; } }
+
+    .f-grid {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: repeat(3, auto auto); justify-content: center; align-items: baseline;
+      column-gap: calc(var(--u) * 12); row-gap: 0;
+    }
+    .f-grid .f-k { justify-self: end; }
+    .f-grid .f-w { justify-self: start; margin-right: calc(var(--u) * 34); }
+    .f-grid .f-w:nth-child(6n) { margin-right: 0; }
+
+    @media (max-width: 900px) {
+      .f-stage { padding: calc(var(--head) + 8px) var(--pad) 104px; gap: 40px; }
+      .f-ph::after { background: linear-gradient(180deg, rgba(20, 20, 20, .66), rgba(20, 20, 20, .5) 44%, rgba(20, 20, 20, .3) 62%, rgba(20, 20, 20, .74)); }
+      .f-row { flex-direction: column; align-items: center; row-gap: 2px; }
+      .f-w { font-size: 34px; }
+      .f-k { font-size: 15px; }
+      .f-tx { font-size: 18px; margin-top: 20px; text-align: center; }
+      .f-grid { grid-template-columns: auto auto; column-gap: 10px; }
+      .f-grid .f-w { margin-right: 0; font-size: 26px; }
+    }
+
+    @media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+      .foot { --u: max(clamp(.7px, min(100vw / 1440, 100svh / 900), 3px), 100vw / 1600); --pad: calc(var(--u) * 24); --head: calc(var(--u) * 136); }
+      .f-stage { height: 100svh; min-height: 0; }
+      .f-ph img, .f-ph video { position: absolute; left: 0; top: -12%; height: 124%; translate: 0 calc(var(--py, 0) * 1px); }
+    }
+
+    @media (max-width: 900px) {
+      :root { --u: clamp(.62px, 100vw / 640, 1px); --pad: 18px; --head: 64px; }
+      .top { align-items: center; height: var(--head); padding-top: 0; font-size: 20px; }
+      .nav, .soc, .adr { display: none; }
+      .logo { grid-column: 1 / 7; font-size: 24px; }
+      .menu-btn { display: block; grid-column: 10 / 13; justify-self: end; }
+      .lbl { font-size: 13px; }
+
+      .a1 { padding-top: calc(var(--head) + 28px); grid-template-rows: none; }
+      .a1-a { grid-column: 1 / 7; font-size: 12px; } .a1-b { grid-column: 7 / 13; font-size: 12px; }
+      .a1 .cv { grid-column: 1 / -1; grid-row: 2; margin-top: 24px; }
+      .a1-cap { grid-column: 1 / -1; grid-row: 3; font-size: 12px; }
+      .a1-h { grid-column: 1 / -1; grid-row: 4; margin-top: 32px; font-size: 9.4vw; }
+      .a1-sd { grid-column: 1 / -1; grid-row: 5; margin-top: 16px; font-size: 15px; }
+      .q { margin-top: 96px; }
+      .q-mk { font-size: 56px; }
+      .q-t { grid-column: 1 / -1 !important; --n: 12 !important; font-size: 8.4vw; }
+      .q-w { grid-column: 1 / -1 !important; margin-top: 14px; }
+      .tb { margin-top: 72px; grid-template-rows: none; row-gap: 14px; }
+      .tb-n { grid-column: 1 / 4; grid-row: 1; }
+      .tb-ph { grid-column: 5 / 13 !important; grid-row: 1; }
+      .tb-m { grid-column: 1 / 5 !important; grid-row: 1; align-self: end; justify-self: start; text-align: left; font-size: 12px; }
+      .tb-tx { grid-column: 1 / -1 !important; grid-row: 2; margin-top: 4px; max-width: none; }
+      .tb-tx p { font-size: 16px; }
+      .tb-go { grid-column: 1 / -1; grid-row: 3; margin-top: 6px; }
+      .s3 { margin-top: 96px; }
+      .g-hd p { font-size: 15px; }
+      .g-hd h2 { font-size: 34px; }
+      .grp + .grp .g-hd { padding-top: 72px; }
+      .row { grid-template-columns: 76px 1fr; column-gap: 14px; row-gap: 0; }
+      .row > * { padding: 0; }
+      .row .th { grid-column: 1; grid-row: 1 / 4; padding: 16px 0; }
+      .row .th .ph { width: 76px; }
+      .row .dt { grid-column: 2; grid-row: 1; justify-self: start; text-align: left; padding: 16px 0 0; font-size: 15px; }
+      .row .dt span { display: inline; }
+      .row .dt .yr::before { content: " · "; }
+      .row .tx { grid-column: 2; grid-row: 2; margin: 0; padding: 4px 0 0; gap: 10px; }
+      .row .tx::before { display: none; }
+      .row .t { font-size: 22px; }
+      .row .ds { grid-column: 2; grid-row: 3; padding: 10px 0 16px; gap: 10px; }
+      .row .ds .d { font-size: 15px; }
+      .tags span { font-size: 11px; padding: 1px 5px 2px; }
+      .row .src { font-size: 12px; }
+      .art .s3 { padding-bottom: 96px; }
+    }
+  </style>
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="../../" aria-label="Sequential, home"><svg class="logo-s" viewBox="0 0 32.855 48" aria-hidden="true" focusable="false"><path d="M16.997 0L19.918 2.920L2.920 19.918L0 16.997ZM16.997 0L21.214 4.216L18.293 7.137L14.077 2.920ZM21.214 4.216L29.697 12.700A12.270 12.270 0 0 1 10.721 14.709L13.641 11.789A8.140 8.140 0 0 0 23.942 12.785L18.293 7.137ZM9.425 7.572L32.855 31.003L29.935 33.923L6.505 10.493ZM15.858 48L12.938 45.080L29.935 28.082L32.855 31.003ZM15.858 48L11.642 43.784L14.562 40.863L18.779 45.080ZM11.642 43.784L3.158 35.300A12.270 12.270 0 0 1 22.134 33.291L19.214 36.211A8.140 8.140 0 0 0 8.913 35.215L14.562 40.863ZM23.430 40.428L0 16.997L2.920 14.077L26.351 37.507Z"/></svg><span class="logo-w" aria-hidden="true">Sequential<sup>®</sup></span></a>
+    <nav class="nav" aria-label="Main">
+      <a class="roll dim" href="../../" data-t="Home"><span>Home</span></a>
+      <a class="roll dim" href="../../projects/" data-t="Projects"><span>Projects<sup>12</sup></span></a>
+      <a class="roll dim" href="../../studio/" data-t="Studio"><span>Studio</span></a>
+      <a class="roll cur" href="../" data-t="Press"><span>Press</span></a>
+    </nav>
+    <div class="soc">
+      <a class="roll" href="https://helloprokhorov.com/work/sequential/" data-demo="Instagram" data-t="Instagram"><span>Instagram</span></a>
+      <a class="roll" href="https://helloprokhorov.com/work/sequential/" data-demo="Pinterest" data-t="Pinterest"><span>Pinterest</span></a>
+      <span class="lang">EN <b>/ IT</b></span>
+    </div>
+    <dl class="adr">
+      <dt>A:</dt><dd>Via Solari 28,<br>20144 Milan</dd>
+      <dt>E:</dt><dd><a class="roll" href="https://helloprokhorov.com/work/sequential/" data-demo="Email" data-t="studio@sequential.it"><span>studio@sequential.it</span></a></dd>
+      <dd class="go-brief"><a class="roll" href="../../contact/" data-t="Start a project ↗"><span>Start a project ↗</span></a></dd>
+    </dl>
+    <button class="roll menu-btn" type="button" aria-expanded="false" aria-controls="mnu" data-t="Menu"><span>Menu</span></button>
+  </header>
+
+  <div class="mnu" id="mnu" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="mnu-in">
+      <a class="mnu-sign" href="../../" aria-label="Sequential, home"><svg class="logo-s" viewBox="0 0 32.855 48" aria-hidden="true" focusable="false"><path d="M16.997 0L19.918 2.920L2.920 19.918L0 16.997ZM16.997 0L21.214 4.216L18.293 7.137L14.077 2.920ZM21.214 4.216L29.697 12.700A12.270 12.270 0 0 1 10.721 14.709L13.641 11.789A8.140 8.140 0 0 0 23.942 12.785L18.293 7.137ZM9.425 7.572L32.855 31.003L29.935 33.923L6.505 10.493ZM15.858 48L12.938 45.080L29.935 28.082L32.855 31.003ZM15.858 48L11.642 43.784L14.562 40.863L18.779 45.080ZM11.642 43.784L3.158 35.300A12.270 12.270 0 0 1 22.134 33.291L19.214 36.211A8.140 8.140 0 0 0 8.913 35.215L14.562 40.863ZM23.430 40.428L0 16.997L2.920 14.077L26.351 37.507Z"/></svg></a>
+      <button class="mnu-close roll" type="button" aria-label="Close menu" data-t="Close"><span>Close</span></button>
+      <p class="mnu-c tl lbl" style="--i:1"><a class="roll" href="https://helloprokhorov.com/work/sequential/" data-demo="Instagram" data-t="Instagram"><span>Instagram</span></a><a class="roll" href="https://helloprokhorov.com/work/sequential/" data-demo="Pinterest" data-t="Pinterest"><span>Pinterest</span></a></p>
+      <nav aria-label="Menu">
+        <ul class="mnu-list">
+          <li style="--k:1; --c:6; --cm:3"><a href="../../"><span>Home</span></a><i class="sq" aria-hidden="true"></i></li>
+          <li data-p="1" style="--k:2; --c:4; --cm:1"><a href="../../projects/"><span>Projects<sup>12</sup></span></a><i class="sq" aria-hidden="true"></i></li>
+          <li data-p="2" style="--k:3; --c:5; --cm:2"><a href="../../studio/"><span>Studio</span></a><i class="sq" aria-hidden="true"></i></li>
+          <li class="on" data-p="3" style="--k:4; --c:6; --cm:3"><a href="../"><span>Press</span></a><i class="sq" aria-hidden="true"></i></li>
+          <li style="--k:5; --c:4; --cm:1"><a href="../../contact/"><span>Contact</span></a><i class="sq" aria-hidden="true"></i></li>
+        </ul>
+      </nav>
+      <figure class="mnu-ph p1" style="--k:1" aria-hidden="true"><span class="im"><img src="../../img/mnu-1.jpg" alt="" width="720" height="590" decoding="async"></span><figcaption class="lbl">(C1)</figcaption></figure>
+      <figure class="mnu-ph p2" style="--k:2" aria-hidden="true"><span class="im"><img src="../../img/mnu-2.jpg" alt="" width="720" height="590" decoding="async"></span><figcaption class="lbl">(C2)</figcaption></figure>
+      <figure class="mnu-ph p3" style="--k:3" aria-hidden="true"><span class="im"><img src="../../img/mnu-3.jpg" alt="" width="720" height="590" decoding="async"></span><figcaption class="lbl">(C3)</figcaption></figure>
+      <p class="mnu-c bl lbl" style="--i:2"><span>Sequential®</span><span class="k">Milan, since 2011</span></p>
+      <p class="mnu-c br lbl" style="--i:3"><a class="roll" href="https://helloprokhorov.com/work/sequential/" data-demo="Email" data-t="studio@sequential.it"><span>studio@sequential.it</span></a><span class="k">Via Solari 28, 20144 Milan</span></p>
+    </div>
+  </div>
+  <main class="pr art" id="pr" aria-label="Rooms first seen the day they were finished">
+    <article>
+    <header class="g12 a1" data-in data-intro>
+      <p class="a1-lb a1-a"><a class="ul fx" style="--k:0" href="../">Press</a><span class="fx" style="--k:.4">Pianta, No. 22</span></p>
+      <p class="a1-lb a1-b"><span class="fx" style="--k:.8">March 2024</span><a class="ul fx" style="--k:1.2" href="../../projects/#viatasso">Via Tasso, Milan</a></p>
+      <h1 class="a1-h" data-lines data-k0="2">Rooms first seen the day they were finished</h1>
+      <p class="a1-sd fx" style="--k:5">On a flat drawn over video calls for a client in New York, who first saw the rooms the day they were finished.</p>
+      <figure class="cv"><img class="cv-im" srcset="../../img/m/viatasso-0.webp 900w, ../../img/p/viatasso-0.jpg 1400w" sizes="(max-width: 767px) 240px, 100vw" src="../../img/p/viatasso-0.jpg" alt="" style="object-position:30% 50%" decoding="async"></figure>
+      <p class="lbl a1-cap fx" style="--k:6">Photograph, Sequential, for Pianta</p>
+    </header>
+    <section class="g12 q" data-in aria-label="Quote 1">
+      <p class="q-mk fx" aria-hidden="true">“</p>
+      <blockquote class="q-t ed" style="grid-column:5 / 13; --n:8; --ind:4" data-lines data-k0="1">The client chose the floor, the tiles and the colour of every wall from New York, on a laptop, and saw the flat for the first time the day it was finished.</blockquote>
+    </section>
+    <section class="g12 tb" data-in aria-label="Part 1">
+      <p class="lbl sub tb-n fx">(01)</p>
+      <p class="tb-m fx" style="grid-column:3 / 5; --k:.6"><span>Text, Sara Bellandi</span><span>Via Tasso, Milan</span><span>March 2024</span></p>
+      <figure class="ph px tb-ph" style="grid-column:5 / span 2; aspect-ratio:1; --k:.4"><img srcset="../../img/m/viatasso-3.webp 900w, ../../img/p/viatasso-3.jpg 1400w" sizes="(max-width: 767px) 240px, 100vw" src="../../img/p/viatasso-3.jpg" alt="" loading="lazy" decoding="async"></figure>
+      <div class="tb-tx" style="grid-column:5 / span 4"><p class="fx" style="--k:2.0">The flat is on the top floor of a 1900s building in Milan. The client lives in New York and spends her summers in the city, and she could not come over during the year of works. Sequential ran the whole project over weekly video calls, at seven in the morning in New York and one in the afternoon in Milan.</p><p class="fx" style="--k:2.6">The building is from 1904, with a stone staircase and a courtyard planted with a magnolia. The flat had been let for decades and was cut into small rooms along a corridor. The plan shown on the first call already had what the flat became: one long room on the street side, two bedrooms on the courtyard, and no corridor.</p><p class="fx" style="--k:3.2">Every sample was filmed in daylight at a window of the flat itself, so the client saw the oak, the plaster and the glass in the light they would live in. When a sample did not read on screen, the studio sent it by courier and waited for her answer.</p></div>
+      <p class="lbl tb-go fx" style="--k:3"><a class="ul" href="../../projects/#viatasso">Via Tasso, the project →</a></p>
+    </section>
+    <section class="g12 q" data-in aria-label="Quote 2">
+      <p class="q-mk fx" aria-hidden="true">“</p>
+      <blockquote class="q-t ed" style="grid-column:5 / 13; --n:8; --ind:1" data-lines data-k0="1">A photo of a tile tells you very little. We filmed each one at the window at the same hour, so she could compare them day after day.</blockquote>
+      <p class="lbl sub q-w fx" style="grid-column:5 / 13; --k:3">Marta Rinaldi, founder</p>
+    </section>
+    <section class="g12 tb" data-in aria-label="Part 2">
+      <p class="lbl sub tb-n fx">(02)</p>
+      <p class="tb-m fx" style="grid-column:3 / 5; --k:.6"><span>Photographs, Sequential</span><span>Pianta</span><span>No. 22</span></p>
+      <figure class="ph px tb-ph" style="grid-column:5 / span 3; aspect-ratio:4 / 3; --k:.4"><img srcset="../../img/m/viatasso-1.webp 900w, ../../img/p/viatasso-1.jpg 1400w" sizes="(max-width: 767px) 240px, 100vw" src="../../img/p/viatasso-1.jpg" alt="" loading="lazy" decoding="async"></figure>
+      <div class="tb-tx" style="grid-column:5 / span 4"><p class="fx" style="--k:2.0">The client set one rule at the start. She did not want to see the flat until it was finished, not even in photographs from the site. The studio sent drawings, samples and films of the materials, and never a picture of the rooms half built.</p><p class="fx" style="--k:2.6">The floor is oak in wide boards, laid in herringbone in the long room and straight in the bedrooms. The walls are a pale lime plaster that the client chose after watching the same three samples on film for a week, at eight in the morning, at noon and at six in the evening.</p><p class="fx" style="--k:3.2">The glass doors between the rooms were made by Vetreria Lunati and the curtains by Tessitura Carenzi, both chosen from samples held up to the camera. The furniture was in place, the beds were made and the books were on the shelves before the client landed.</p></div>
+      <p class="lbl tb-go fx" style="--k:3"><a class="ul" href="../">All press →</a></p>
+    </section>
+    <section class="g12 q" data-in aria-label="Quote 3">
+      <p class="q-mk fx" aria-hidden="true">“</p>
+      <blockquote class="q-t ed" style="grid-column:5 / 13; --n:8; --ind:3" data-lines data-k0="1">She walked through every room once without saying anything. Then she asked for the bedroom curtains to be a little longer, and that was the only change.</blockquote>
+    </section>
+    <section class="g12 tb" data-in aria-label="Part 3">
+      <p class="lbl sub tb-n fx">(03)</p>
+      <p class="tb-m fx" style="grid-column:3 / 5; --k:.6"><span>Via Tasso, Milan</span><span>Completed 2024</span><span>180 m²</span></p>
+      <figure class="ph px tb-ph" style="grid-column:5 / span 3; aspect-ratio:3 / 4; --k:.4"><img srcset="../../img/m/viatasso-2.webp 900w, ../../img/p/viatasso-2.jpg 1400w" sizes="(max-width: 767px) 240px, 100vw" src="../../img/p/viatasso-2.jpg" alt="" loading="lazy" decoding="async"></figure>
+      <div class="tb-tx" style="grid-column:5 / span 4"><p class="fx" style="--k:2.0">The flat was finished on a Saturday in June. Marta met the client at the door downstairs and waited in the courtyard while she went up alone.</p><p class="fx" style="--k:2.6">She has since spent two summers in the flat. The calls at seven in the morning have stopped, and she says she misses them more than she expected.</p></div>
+      <p class="lbl tb-go fx" style="--k:3"><a class="ul" href="#pr">Back to the top ↑</a></p>
+    </section>
+    </article>
+
+    <section class="s3" aria-label="Other features">
+      <div class="grp">
+        <div class="g12 g-hd" data-in><p><span class="rv" style="--k:1"><span>Other features</span></span></p><h2><span class="rv" style="--k:0"><span>2017–2026</span></span></h2></div>
+        <ol>
+          <li data-in><a class="g12 row" href="../alfama/">
+            <span class="th"><span class="ph"><img srcset="../../img/m/alfama-0.webp 900w, ../../img/p/alfama-0.jpg 1400w" sizes="(max-width: 767px) 240px, 100vw" src="../../img/p/alfama-0.jpg" alt="" loading="lazy" decoding="async"></span></span>
+            <span class="dt fx" style="--k:1"><span>No. 49</span><span class="yr">2026</span></span>
+            <span class="tx"><span class="t fx" style="--k:1.4">Quiet rooms around the azulejos</span><span class="tags fx" style="--k:2"><span>Residential</span><span>Print</span></span></span>
+            <span class="ds"><span class="d fx" style="--k:2.4">Soglia visited the flat in Alfama and wrote about the azulejo panels in the hall and the plain rooms around them.</span><span class="src fx" style="--k:3"><span>Soglia</span><span>Alfama<span class="ar" aria-hidden="true">→</span></span></span></span>
+          </a></li>
+          <li data-in><a class="g12 row" href="../belleville/">
+            <span class="th"><span class="ph"><img srcset="../../img/m/belleville-0.webp 900w, ../../img/p/belleville-0.jpg 1400w" sizes="(max-width: 767px) 240px, 100vw" src="../../img/p/belleville-0.jpg" alt="" loading="lazy" decoding="async"></span></span>
+            <span class="dt fx" style="--k:1"><span>No. 7</span><span class="yr">2025</span></span>
+            <span class="tx"><span class="t fx" style="--k:1.4">The oven stays in the middle</span><span class="tags fx" style="--k:2"><span>Hospitality</span><span>Print</span></span></span>
+            <span class="ds"><span class="d fx" style="--k:2.4">A piece on the former bakery in the 20th, where the old oven still stands in the middle of the dining room.</span><span class="src fx" style="--k:3"><span>Revue Plâtre</span><span>Belleville<span class="ar" aria-hidden="true">→</span></span></span></span>
+          </a></li>
+          <li data-in><a class="g12 row" href="../salina/">
+            <span class="th"><span class="ph"><img srcset="../../img/m/salina-0.webp 900w, ../../img/p/salina-0.jpg 1400w" sizes="(max-width: 767px) 240px, 100vw" src="../../img/p/salina-0.jpg" alt="" loading="lazy" decoding="async"></span></span>
+            <span class="dt fx" style="--k:1"><span>No. 18</span><span class="yr">2025</span></span>
+            <span class="tx"><span class="t fx" style="--k:1.4">A hotel that came by boat</span><span class="tags fx" style="--k:2"><span>Hospitality</span><span>Print</span></span></span>
+            <span class="ds"><span class="d fx" style="--k:2.4">How the furniture for the hotel was drawn to travel by boat in parts and be put together on the island.</span><span class="src fx" style="--k:3"><span>Porto Lento</span><span>Salina<span class="ar" aria-hidden="true">→</span></span></span></span>
+          </a></li>
+          <li data-in><a class="g12 row" href="../casarho/">
+            <span class="th"><span class="ph"><img srcset="../../img/m/casarho-0.webp 900w, ../../img/p/casarho-0.jpg 1400w" sizes="(max-width: 767px) 240px, 100vw" src="../../img/p/casarho-0.jpg" alt="" loading="lazy" decoding="async"></span></span>
+            <span class="dt fx" style="--k:1"><span>No. 41</span><span class="yr">2024</span></span>
+            <span class="tx"><span class="t fx" style="--k:1.4">The garage that became a library</span><span class="tags fx" style="--k:2"><span>Residential</span><span>Print</span></span></span>
+            <span class="ds"><span class="d fx" style="--k:2.4">A visit to the 1960s house on the edge of Milan, and to the old garage that is now the family library.</span><span class="src fx" style="--k:3"><span>Soglia</span><span>Casa Rho<span class="ar" aria-hidden="true">→</span></span></span></span>
+          </a></li>
+          <li data-in><a class="g12 row" href="../serravalle/">
+            <span class="th"><span class="ph"><img srcset="../../img/m/serravalle-0.webp 900w, ../../img/p/serravalle-0.jpg 1400w" sizes="(max-width: 767px) 240px, 100vw" src="../../img/p/serravalle-0.jpg" alt="" loading="lazy" decoding="async"></span></span>
+            <span class="dt fx" style="--k:1"><span>No. 12</span><span class="yr">2023</span></span>
+            <span class="tx"><span class="t fx" style="--k:1.4">A hotel that keeps the hours of a house</span><span class="tags fx" style="--k:2"><span>Hospitality</span><span>Print</span></span></span>
+            <span class="ds"><span class="d fx" style="--k:2.4">A week at the inn in the Langhe, following its barn, stairs and rooms from the first coffee to the last light.</span><span class="src fx" style="--k:3"><span>Long Table Review</span><span>Serravalle<span class="ar" aria-hidden="true">→</span></span></span></span>
+          </a></li>
+          <li data-in><a class="g12 row" href="../spaziolia/">
+            <span class="th"><span class="ph"><img srcset="../../img/m/spaziolia-0.webp 900w, ../../img/p/spaziolia-0.jpg 1400w" sizes="(max-width: 767px) 240px, 100vw" src="../../img/p/spaziolia-0.jpg" alt="" loading="lazy" decoding="async"></span></span>
+            <span class="dt fx" style="--k:1"><span>No. 4</span><span class="yr">2021</span></span>
+            <span class="tx"><span class="t fx" style="--k:1.4">One counter of poured glass</span><span class="tags fx" style="--k:2"><span>Hospitality</span><span>Print</span></span></span>
+            <span class="ds"><span class="d fx" style="--k:2.4">On the bar in Porta Romana and its long glass counter, from the morning coffee to the last glass of wine.</span><span class="src fx" style="--k:3"><span>Long Table Review</span><span>Spazio Lia<span class="ar" aria-hidden="true">→</span></span></span></span>
+          </a></li>
+          <li data-in><a class="g12 row" href="../cernobbio/">
+            <span class="th"><span class="ph"><img srcset="../../img/m/cernobbio-0.webp 900w, ../../img/p/cernobbio-0.jpg 1400w" sizes="(max-width: 767px) 240px, 100vw" src="../../img/p/cernobbio-0.jpg" alt="" loading="lazy" decoding="async"></span></span>
+            <span class="dt fx" style="--k:1"><span>No. 9</span><span class="yr">2019</span></span>
+            <span class="tx"><span class="t fx" style="--k:1.4">Painted ceilings over new rooms</span><span class="tags fx" style="--k:2"><span>Residential</span><span>Online</span></span></span>
+            <span class="ds"><span class="d fx" style="--k:2.4">The lakeside villa returned to one family after decades as offices, with new rooms drawn under its painted ceilings.</span><span class="src fx" style="--k:3"><span>Pianta</span><span>Cernobbio<span class="ar" aria-hidden="true">→</span></span></span></span>
+          </a></li>
+          <li data-in><a class="g12 row" href="../varenna/">
+            <span class="th"><span class="ph"><img srcset="../../img/m/varenna-0.webp 900w, ../../img/p/varenna-0.jpg 1400w" sizes="(max-width: 767px) 240px, 100vw" src="../../img/p/varenna-0.jpg" alt="" loading="lazy" decoding="async"></span></span>
+            <span class="dt fx" style="--k:1"><span>No. 23</span><span class="yr">2017</span></span>
+            <span class="tx"><span class="t fx" style="--k:1.4">Four floors, one room on each</span><span class="tags fx" style="--k:2"><span>Residential</span><span>Print</span></span></span>
+            <span class="ds"><span class="d fx" style="--k:2.4">A narrow stone house on the steps above the harbour, its four floors tied together by one walnut stair.</span><span class="src fx" style="--k:3"><span>Soglia</span><span>Varenna<span class="ar" aria-hidden="true">→</span></span></span></span>
+          </a></li></ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot" aria-label="Sequential, Milan">
+    <div class="f-stage">
+      <div class="f-ph" aria-hidden="true"><img src="../../img/foot-reel.jpg" alt="" loading="lazy"><video src="../../img/foot-reel.mp4" muted loop playsinline preload="none"></video><script>if (matchMedia('(max-width: 767px)').matches) document.currentScript.previousElementSibling.setAttribute('src', '../../img/m/foot-reel.mp4')</script></div>
+      <div class="f-top">
+        <nav class="f-row" aria-label="Footer">
+          <span class="f-it"><span class="f-w" style="--i:0"><span>Sequential®</span></span></span>
+          <span class="f-it"><span class="f-k" style="--i:1"><span>Index →</span></span><a class="f-w roll" style="--i:1.4" href="../../projects/" data-t="Projects"><span>Projects</span></a></span>
+          <span class="f-it"><span class="f-k" style="--i:2"><span>About →</span></span><a class="f-w roll" style="--i:2.4" href="../../studio/" data-t="Studio"><span>Studio</span></a></span>
+          <span class="f-it"><span class="f-k" style="--i:3"><span>Brief →</span></span><a class="f-w roll" style="--i:3.4" href="../../contact/" data-t="Start a project"><span>Start a project</span></a></span>
+        </nav>
+        <p class="f-tx"><span>An interior studio in Milan since 2011. Homes, hotels, restaurants and bars, drawn as one sequence of rooms.</span><span class="sub">© 2026 Sequential®</span></p>
+      </div>
+      <div class="f-grid">
+        <span class="f-k" style="--i:4"><span>Office →</span></span><a class="f-w roll" style="--i:4.4" href="https://helloprokhorov.com/work/sequential/" data-demo="Map" data-t="Via Solari 28"><span>Via Solari 28</span></a>
+        <span class="f-k" style="--i:5"><span>Email →</span></span><a class="f-w roll" style="--i:5.4" href="https://helloprokhorov.com/work/sequential/" data-demo="Email" data-t="studio@sequential.it"><span>studio@sequential.it</span></a>
+        <span class="f-k" style="--i:6"><span>Press →</span></span><a class="f-w roll" style="--i:6.4" href="../" data-t="Archive"><span>Archive</span></a>
+        <span class="f-k" style="--i:5"><span>Follow →</span></span><a class="f-w roll" style="--i:5.4" href="https://helloprokhorov.com/work/sequential/" data-demo="Instagram" data-t="Instagram"><span>Instagram</span></a>
+        <span class="f-k" style="--i:6"><span>Pin →</span></span><a class="f-w roll" style="--i:6.4" href="https://helloprokhorov.com/work/sequential/" data-demo="Pinterest" data-t="Pinterest"><span>Pinterest</span></a>
+        <span class="f-k" style="--i:7"><span>Letters →</span></span><a class="f-w roll" style="--i:7.4" href="https://helloprokhorov.com/work/sequential/" data-demo="Newsletter" data-t="Newsletter"><span>Newsletter</span></a>
+      </div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script>
+    (() => {
+      const motion = matchMedia('(prefers-reduced-motion: no-preference)').matches;
+
+      const texts = [...document.querySelectorAll('[data-lines]')].map(el => ({ el, t: el.textContent.trim(), k0: +(el.dataset.k0 || 0), w: 0 }));
+      const split = force => texts.forEach(o => {
+        const w = o.el.clientWidth;
+        if (!force && w === o.w) return;
+        o.w = w;
+        const words = o.t.split(/[ \t\n]+/);
+        o.el.innerHTML = words.map(x => `<span class="w">${x}</span>`).join(' ');
+        const lines = []; let top = null;
+        o.el.querySelectorAll('.w').forEach(s => { if (s.offsetTop !== top) { lines.push([]); top = s.offsetTop; } lines[lines.length - 1].push(s.textContent); });
+        o.el.innerHTML = lines.map((l, n) => `<span class="rv" style="--k:${o.k0 + n * .8}"><span>${l.join(' ').replace(/\u00a0·/g, '\u00a0<span class="pt">·</span>')}</span></span>`).join('');
+        if (!o.el.hasAttribute('aria-label') || o.set) { o.el.setAttribute('aria-label', o.t); o.set = 1; }
+      });
+
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }),
+        { rootMargin: '0px 0px -12% 0px', threshold: 0 });
+
+      const px = [...document.querySelectorAll('.px')];
+      const drift = () => {
+        const H = innerHeight;
+        px.forEach(f => {
+          const r = f.getBoundingClientRect();
+          if (r.bottom < -50 || r.top > H + 50) return;
+          const d = ((r.top + r.height / 2) - H / 2) / (H / 2 + r.height / 2);   // −1 … 1 across the screen
+          f.style.setProperty('--py', (d * -6).toFixed(3) + '%');
+        });
+      };
+
+      const lenis = window.Lenis && motion ? new Lenis({ lerp: .09, wheelMultiplier: 1 }) : null;
+      if (lenis) { const loop = t => { lenis.raf(t); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+      const follow = lenis ? .35 : .12;
+
+      const top = document.querySelector('.top');
+      const wide = matchMedia('(min-width: 901px)');
+      let cNow = 0, lNow = 0, cRaf = 0;
+      const lGoal = () => Math.min(1, Math.max(0, scrollY / (innerHeight * .32)));
+      const cGoal = () => wide.matches ? lGoal() : 0;
+      const toward = (now, g) => { now += (g - now) * follow; return Math.abs(g - now) < .002 ? g : now; };
+      const cTick = () => {
+        const g = cGoal(), lg = lGoal();
+        cNow = toward(cNow, g); lNow = toward(lNow, lg);
+        top.style.setProperty('--c', cNow.toFixed(4));
+        top.style.setProperty('--lc', lNow.toFixed(4));
+        top.classList.toggle('compact', cNow > .985);
+        top.classList.toggle('m-on', cNow > .42);
+        top.classList.toggle('l-compact', lNow > .985);
+        cRaf = cNow === g && lNow === lg ? 0 : requestAnimationFrame(cTick);
+      };
+      const onTop = () => { if (!cRaf) cRaf = requestAnimationFrame(cTick); };
+      addEventListener('scroll', () => { onTop(); drift(); }, { passive: true });
+      wide.addEventListener('change', onTop);
+
+      const mnu = document.getElementById('mnu');
+      const mBtn = top.querySelector('.menu-btn'), mClose = mnu.querySelector('.mnu-close');
+      let mT = 0, mLock = false;
+      const inMenu = e => e.target instanceof Node && mnu.contains(e.target) && mnu.scrollHeight > mnu.clientHeight;
+      const block = e => { if (mLock && !inMenu(e)) e.preventDefault(); };
+      addEventListener('wheel', block, { passive: false });
+      addEventListener('touchmove', block, { passive: false });
+      addEventListener('keydown', e => {
+        if (mLock && [' ', 'PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) e.preventDefault();
+      });
+      const warm = () => mnu.querySelectorAll('img').forEach(i => i.decode().catch(() => {}));
+      addEventListener('load', () => (window.requestIdleCallback || setTimeout)(warm, { timeout: 2500 }), { once: true });
+      const pageParts = [document.querySelector('main'), document.querySelector('.foot'), top];
+      const openMenu = on => {
+        clearTimeout(mT);
+        mnu.classList.remove('ready', 'closing');
+        mnu.classList.toggle('open', on);
+        if (on) mT = setTimeout(() => mnu.classList.add('ready'), 1500);
+        else { mnu.classList.add('closing'); mT = setTimeout(() => mnu.classList.remove('closing'), 1100); }
+        mBtn.setAttribute('aria-expanded', on);
+        mLock = on;
+        if (lenis) on ? lenis.stop() : lenis.start();
+        mnu.inert = !on;
+        pageParts.forEach(el => { el.inert = on; });
+        (on ? mClose : mBtn).focus({ preventScroll: true });
+      };
+      mnu.inert = true;
+      mBtn.addEventListener('click', () => openMenu(true));
+      mClose.addEventListener('click', () => openMenu(false));
+      addEventListener('keydown', e => { if (e.key === 'Escape' && mnu.classList.contains('open')) openMenu(false); });
+
+      const foot = document.querySelector('.foot'), fImg = foot.querySelector('.f-ph');
+      const deskMotion = matchMedia('(min-width: 901px) and (prefers-reduced-motion: no-preference)');
+      const fScroll = () => {
+        if (!deskMotion.matches) { fImg.style.removeProperty('--py'); return; }
+        const t = foot.getBoundingClientRect().top, H = innerHeight;
+        if (t > H || t < -H) return;
+        fImg.style.setProperty('--py', (-Math.min(1, Math.max(0, t / H)) * .12 * H).toFixed(1));
+      };
+      addEventListener('scroll', fScroll, { passive: true });
+      const fFilm = foot.querySelector('.f-ph video');
+      if (fFilm && motion) {
+        const on = () => fFilm.classList.add('on');
+        fFilm.requestVideoFrameCallback ? fFilm.requestVideoFrameCallback(on) : fFilm.addEventListener('playing', () => requestAnimationFrame(() => requestAnimationFrame(on)), { once: true });
+        new IntersectionObserver(([e]) => { if (e.isIntersecting) { fFilm.preload = 'auto'; fFilm.play().catch(() => {}); } else fFilm.pause(); }, { rootMargin: '50% 0px' }).observe(foot);
+      }
+
+      let rT = 0;
+      addEventListener('resize', () => { cancelAnimationFrame(rT); rT = requestAnimationFrame(() => { split(); drift(); }); });
+      const start = () => {
+        split(true); drift(); onTop(); fScroll();
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          document.querySelector('[data-intro]').classList.add('in');
+          document.querySelectorAll('[data-in]:not([data-intro])').forEach(el => io.observe(el));
+        }));
+      };
+      Promise.race([document.fonts.load('400 100px Editorial'), new Promise(r => setTimeout(r, 2500))])
+        .then(() => document.fonts.ready).then(start, start);
+    })();
+  </script>
+  <pk-demo case="https://helloprokhorov.com/work/sequential/"></pk-demo>
+  <script src="../../../_shared/demo.js" type="module"></script>
+</body>
+</html>
